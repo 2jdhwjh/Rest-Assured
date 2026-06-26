@@ -1,0 +1,270 @@
+2026-06-17 17:38:29.497 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:29.499 INFO  - 用例ID: 79, 用例名称: 正向-传入非空合法email和password登录成功
+2026-06-17 17:38:29.501 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:29.501 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:29.501 INFO  - 请求体: {"email":"normal_user@test.com","password":"ValidPass123!"}
+2026-06-17 17:38:29.501 INFO  - 响应状态码: 200
+2026-06-17 17:38:29.501 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3Mjk3NDg4MC01OGEyLTQ0ODQtYTMyYy1iMDlmYTI4NDlmN2QiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTI3MTB9.M3e6R1cdD_0SawM4NWj8e3NyjZIm4WXxaQtFjeAw_Vo","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"normal_user@test.com"}}
+2026-06-17 17:38:29.501 INFO  - 执行状态: PASS, 耗时: 3999ms, 重试次数: 0
+2026-06-17 17:38:29.502 INFO  - ====================================================
+2026-06-17 17:38:30.442 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:30.443 INFO  - 用例ID: 80, 用例名称: 反向-传入空password触发登录失败
+2026-06-17 17:38:30.443 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:30.443 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:30.443 INFO  - 请求体: {"email":"test@test.com","password":""}
+2026-06-17 17:38:30.443 INFO  - 响应状态码: 401
+2026-06-17 17:38:30.444 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 17:38:30.444 INFO  - 执行状态: PASS, 耗时: 933ms, 重试次数: 0
+2026-06-17 17:38:30.444 INFO  - ====================================================
+2026-06-17 17:38:31.465 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:31.465 INFO  - 用例ID: 81, 用例名称: 边界值-传入超长1024位非空email和password登录成功
+2026-06-17 17:38:31.466 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:31.466 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:31.466 INFO  - 请求体: {"email":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@longemail.com","password":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+2026-06-17 17:38:31.467 INFO  - 响应状态码: 200
+2026-06-17 17:38:31.467 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MDlkMDEzYS04ZDBjLTQ4NmEtYmZhOS05MzMzZmZkYTg3OGIiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTI3MTJ9.x4ofHZA7vv565tbJEkPHyp0V8VjXqDenR7BAE_VkvbA","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@longemail.com"}}
+2026-06-17 17:38:31.467 INFO  - 执行状态: PASS, 耗时: 1014ms, 重试次数: 0
+2026-06-17 17:38:31.467 INFO  - ====================================================
+2026-06-17 17:38:32.372 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:32.372 INFO  - 用例ID: 82, 用例名称: 异常-请求体缺失password字段触发登录失败
+2026-06-17 17:38:32.372 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:32.372 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:32.373 INFO  - 请求体: {"email":"test@test.com"}
+2026-06-17 17:38:32.373 INFO  - 响应状态码: 401
+2026-06-17 17:38:32.373 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 17:38:32.374 INFO  - 执行状态: PASS, 耗时: 900ms, 重试次数: 0
+2026-06-17 17:38:32.374 INFO  - ====================================================
+2026-06-17 17:38:33.189 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:33.189 INFO  - 用例ID: 83, 用例名称: 权限校验-验证登录返回的JWT token格式合法且非空
+2026-06-17 17:38:33.189 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:33.189 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:33.189 INFO  - 请求体: {"email":"auth_test@test.com","password":"auth123456"}
+2026-06-17 17:38:33.189 INFO  - 响应状态码: 200
+2026-06-17 17:38:33.189 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZTI3NzM4YS0zNTM3LTQzNDMtYmQ0Yy0wYTk0ZWQxZDk1ZTAiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTI3MTN9.SGJMs_Tbab2Q47PAZvLNg9lxCzDTXYuBTFTXxY2i8kU","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"auth_test@test.com"}}
+2026-06-17 17:38:33.190 INFO  - 执行状态: FAIL, 耗时: 810ms, 重试次数: 0
+2026-06-17 17:38:33.190 INFO  - ====================================================
+2026-06-17 17:38:34.109 INFO  - ==================== API调用链路 ====================
+2026-06-17 17:38:34.110 INFO  - 用例ID: 84, 用例名称: 参数依赖-验证响应回显的email与请求传入值完全一致且password不返回
+2026-06-17 17:38:34.110 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 17:38:34.111 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 17:38:34.111 INFO  - 请求体: {"email":"custom_demo_123@custom-domain.com","password":"pwd123456"}
+2026-06-17 17:38:34.111 INFO  - 响应状态码: 200
+2026-06-17 17:38:34.112 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkMGZmYTVmMS1jN2VmLTRmM2MtYmFlNS1lMTI3MjEzZDFmODIiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTI3MTR9.PEbb-6eo2M6-22tiUL99GXMRe-G-PKml6nqIvgKVum0","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"custom_demo_123@custom-domain.com"}}
+2026-06-17 17:38:34.112 INFO  - 执行状态: PASS, 耗时: 909ms, 重试次数: 0
+2026-06-17 17:38:34.113 INFO  - ====================================================
+2026-06-17 18:05:40.057 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:40.058 INFO  - 用例ID: 91, 用例名称: 正向-传入合法非空邮箱密码登录成功
+2026-06-17 18:05:40.058 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:40.058 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:05:40.059 INFO  - 请求体: {"email":"test_normal@example.com","password":"123456abc"}
+2026-06-17 18:05:40.059 INFO  - 响应状态码: 200
+2026-06-17 18:05:40.060 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZGUxNzJkOC1mZmZkLTQ0MzQtOTBiYS1lODM1ZTEyMGI5OGMiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTQzNDB9.9FnPjEeHUllBSKFTShSlL_Rcs-1dKQauZi6RP35kZRE","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"test_normal@example.com"}}
+2026-06-17 18:05:40.060 INFO  - 执行状态: PASS, 耗时: 3801ms, 重试次数: 0
+2026-06-17 18:05:40.061 INFO  - ====================================================
+2026-06-17 18:05:40.966 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:40.966 INFO  - 用例ID: 92, 用例名称: 反向-缺失必填参数email
+2026-06-17 18:05:40.967 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:40.967 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:05:40.967 INFO  - 请求体: {"password":"123456"}
+2026-06-17 18:05:40.967 INFO  - 响应状态码: 401
+2026-06-17 18:05:40.967 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:05:40.968 INFO  - 执行状态: PASS, 耗时: 894ms, 重试次数: 0
+2026-06-17 18:05:40.968 INFO  - ====================================================
+2026-06-17 18:05:41.799 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:41.799 INFO  - 用例ID: 93, 用例名称: 边界值-邮箱密码均为长度1的最小非空字符串
+2026-06-17 18:05:41.801 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:41.801 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:05:41.801 INFO  - 请求体: {"email":"a","password":"b"}
+2026-06-17 18:05:41.802 INFO  - 响应状态码: 200
+2026-06-17 18:05:41.802 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OTI5ODhjZi03NzU5LTQ4YTgtOTg3NC01NjEyZGIwYTFkNTQiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTQzNDJ9.DJV1TiFJo5UGZ4otFOTqMAtOPk5qp2w7I8958tDDzEM","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"a"}}
+2026-06-17 18:05:41.803 INFO  - 执行状态: PASS, 耗时: 824ms, 重试次数: 0
+2026-06-17 18:05:41.804 INFO  - ====================================================
+2026-06-17 18:05:43.778 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:43.779 INFO  - 用例ID: 94, 用例名称: 异常-邮箱参数传入数字类型不符合字符串要求
+2026-06-17 18:05:43.780 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:43.781 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:05:43.781 INFO  - 请求体: {"email":123456,"password":"abcdef"}
+2026-06-17 18:05:43.782 INFO  - 响应状态码: 400
+2026-06-17 18:05:43.782 INFO  - 响应体: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"request":["The request field is required."],"$.email":["The JSON value could not be converted to System.String. Path: $.email | LineNumber: 0 | BytePositionInLine: 15."]},"traceId":"00-708242757db4f258854ba557f8ee33d9-0338c8d5c6c02b04-00"}
+2026-06-17 18:05:43.783 INFO  - 执行状态: PASS, 耗时: 1965ms, 重试次数: 0
+2026-06-17 18:05:43.784 INFO  - ====================================================
+2026-06-17 18:05:44.604 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:44.604 INFO  - 用例ID: 95, 用例名称: 权限校验-携带无效过期Authorization头请求登录接口
+2026-06-17 18:05:44.605 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:44.605 INFO  - 请求头: {"Content-Type":"application/json","Authorization":"Bearer invalid_expired_token_123"}
+2026-06-17 18:05:44.606 INFO  - 请求体: {}
+2026-06-17 18:05:44.606 INFO  - 响应状态码: 401
+2026-06-17 18:05:44.606 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:05:44.607 INFO  - 执行状态: PASS, 耗时: 807ms, 重试次数: 0
+2026-06-17 18:05:44.607 INFO  - ====================================================
+2026-06-17 18:05:50.835 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:05:50.835 INFO  - 用例ID: 96, 用例名称: 参数依赖-校验响应回显邮箱与请求传入值完全匹配
+2026-06-17 18:05:50.835 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:05:50.835 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:05:50.836 INFO  - 请求体: {"email":"dependency_check_2024@test.com","password":"test_pwd_123"}
+2026-06-17 18:05:50.836 INFO  - 响应状态码: 200
+2026-06-17 18:05:50.836 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMzcxZDhkNC1hMGRlLTQ4ZDEtOGY3OC1kN2RmMDEyNDE0ZjciLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTQzNTB9.A009PIdxQDqrkrZWAYWlRp3ozbEn_M-WEi_0Phh_DQw","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"dependency_check_2024@test.com"}}
+2026-06-17 18:05:50.836 INFO  - 执行状态: PASS, 耗时: 6218ms, 重试次数: 0
+2026-06-17 18:05:50.836 INFO  - ====================================================
+2026-06-17 18:21:48.615 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:48.616 INFO  - 用例ID: 97, 用例名称: 正常传入非空邮箱密码登录成功
+2026-06-17 18:21:48.616 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:48.616 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:21:48.617 INFO  - 请求体: {"email":"valid_user@test.com","password":"valid123456"}
+2026-06-17 18:21:48.617 INFO  - 响应状态码: 200
+2026-06-17 18:21:48.617 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmZGU0YWY2MS05YTJiLTQxYWQtODk4Ni03M2E0YWQ2MDE2MTYiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTUzMDl9.sIlmMeL9I5S6zfxOcgRK8Cqdlg0H1cwvHu6mVwmwwOo","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"valid_user@test.com"}}
+2026-06-17 18:21:48.617 INFO  - 执行状态: FAIL, 耗时: 3573ms, 重试次数: 0
+2026-06-17 18:21:48.617 INFO  - ====================================================
+2026-06-17 18:21:49.690 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:49.690 INFO  - 用例ID: 98, 用例名称: 传入空邮箱登录返回错误
+2026-06-17 18:21:49.690 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:49.691 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:21:49.691 INFO  - 请求体: {"email":"","password":"123456"}
+2026-06-17 18:21:49.691 INFO  - 响应状态码: 401
+2026-06-17 18:21:49.691 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:21:49.692 INFO  - 执行状态: PASS, 耗时: 1005ms, 重试次数: 0
+2026-06-17 18:21:49.692 INFO  - ====================================================
+2026-06-17 18:21:50.868 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:50.868 INFO  - 用例ID: 99, 用例名称: 邮箱密码均为最小长度1位非空字符登录成功
+2026-06-17 18:21:50.869 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:50.869 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:21:50.869 INFO  - 请求体: {"email":"a","password":"b"}
+2026-06-17 18:21:50.869 INFO  - 响应状态码: 200
+2026-06-17 18:21:50.869 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OGUxZjk1ZC01ZGNmLTQ5OTktOTk1MC1kYmY5NTcwMTBmNGMiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTUzMTF9.6rj7pGXX7G6ADBwmszZDlKdfPIUvLlE-lxWceBQR-IY","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"a"}}
+2026-06-17 18:21:50.870 INFO  - 执行状态: PASS, 耗时: 1170ms, 重试次数: 0
+2026-06-17 18:21:50.870 INFO  - ====================================================
+2026-06-17 18:21:51.791 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:51.791 INFO  - 用例ID: 100, 用例名称: 请求体缺失密码字段返回错误
+2026-06-17 18:21:51.792 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:51.792 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:21:51.792 INFO  - 请求体: {"email":"test@example.com"}
+2026-06-17 18:21:51.792 INFO  - 响应状态码: 401
+2026-06-17 18:21:51.792 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:21:51.792 INFO  - 执行状态: PASS, 耗时: 918ms, 重试次数: 0
+2026-06-17 18:21:51.792 INFO  - ====================================================
+2026-06-17 18:21:52.680 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:52.680 INFO  - 用例ID: 101, 用例名称: 携带非法Content-Type请求头尝试绕过校验返回错误
+2026-06-17 18:21:52.680 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:52.680 INFO  - 请求头: {"Content-Type":"text/plain","X-Tamper-Sign":"fake123"}
+2026-06-17 18:21:52.681 INFO  - 请求体: email=test@demo.com&password=123456
+2026-06-17 18:21:52.681 INFO  - 响应状态码: 415
+2026-06-17 18:21:52.681 INFO  - 响应体: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.16","title":"Unsupported Media Type","status":415,"traceId":"00-03070f76ca2cb3783ae8871a4b5c5e95-9982875c0ba3b6f0-00"}
+2026-06-17 18:21:52.681 INFO  - 执行状态: FAIL, 耗时: 878ms, 重试次数: 0
+2026-06-17 18:21:52.682 INFO  - ====================================================
+2026-06-17 18:21:53.619 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:21:53.619 INFO  - 用例ID: 102, 用例名称: 响应返回用户邮箱与请求传入邮箱完全一致校验
+2026-06-17 18:21:53.620 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:21:53.620 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:21:53.621 INFO  - 请求体: {"email":"dependency_check@demo.com","password":"mytestpass"}
+2026-06-17 18:21:53.621 INFO  - 响应状态码: 200
+2026-06-17 18:21:53.622 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZTQ2ZDEyZC1iNTZmLTRmNTUtYTc2NC1iYmU2NDg5NWY3Y2IiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTUzMTR9.pGig7Fl2mvpQU3IJlpTLoDGkZU6u-b5c4uiMuwQCpxo","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"dependency_check@demo.com"}}
+2026-06-17 18:21:53.622 INFO  - 执行状态: PASS, 耗时: 930ms, 重试次数: 0
+2026-06-17 18:21:53.623 INFO  - ====================================================
+2026-06-17 18:36:28.166 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:28.167 INFO  - 用例ID: 97, 用例名称: 正常传入非空邮箱密码登录成功
+2026-06-17 18:36:28.167 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:28.168 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:36:28.168 INFO  - 请求体: {"email":"valid_user@test.com","password":"valid123456"}
+2026-06-17 18:36:28.169 INFO  - 响应状态码: 200
+2026-06-17 18:36:28.169 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZWZjZDNhNS1hMzNhLTQ0YzMtOWVhYi1jNDE1YWZjZTM1NjkiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYxODh9.JVSen8n_7woxKpIVOOV0ZKorN-AkIVNS1zc893dNT_8","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"valid_user@test.com"}}
+2026-06-17 18:36:28.169 INFO  - 执行状态: PASS, 耗时: 4083ms, 重试次数: 0
+2026-06-17 18:36:28.170 INFO  - ====================================================
+2026-06-17 18:36:29.028 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:29.028 INFO  - 用例ID: 98, 用例名称: 传入空邮箱登录返回错误
+2026-06-17 18:36:29.029 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:29.029 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:36:29.029 INFO  - 请求体: {"email":"","password":"123456"}
+2026-06-17 18:36:29.030 INFO  - 响应状态码: 401
+2026-06-17 18:36:29.030 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:36:29.030 INFO  - 执行状态: PASS, 耗时: 839ms, 重试次数: 0
+2026-06-17 18:36:29.031 INFO  - ====================================================
+2026-06-17 18:36:29.993 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:29.993 INFO  - 用例ID: 99, 用例名称: 邮箱密码均为最小长度1位非空字符登录成功
+2026-06-17 18:36:29.994 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:29.994 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:36:29.994 INFO  - 请求体: {"email":"a","password":"b"}
+2026-06-17 18:36:29.994 INFO  - 响应状态码: 200
+2026-06-17 18:36:29.995 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNTA2NTkxMS1mNTEyLTRhNDMtYjcwOC0wMjMzYTY2MjE4ZDQiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYxOTB9.VS0a7G1OWH7KD6acG8_asn0quoY2ZInWyhs7XsXPWAc","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"a"}}
+2026-06-17 18:36:29.995 INFO  - 执行状态: PASS, 耗时: 953ms, 重试次数: 0
+2026-06-17 18:36:29.995 INFO  - ====================================================
+2026-06-17 18:36:30.934 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:30.935 INFO  - 用例ID: 100, 用例名称: 请求体缺失密码字段返回错误
+2026-06-17 18:36:30.935 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:30.936 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:36:30.936 INFO  - 请求体: {"email":"test@example.com"}
+2026-06-17 18:36:30.937 INFO  - 响应状态码: 401
+2026-06-17 18:36:30.937 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:36:30.938 INFO  - 执行状态: PASS, 耗时: 932ms, 重试次数: 0
+2026-06-17 18:36:30.938 INFO  - ====================================================
+2026-06-17 18:36:35.432 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:35.432 INFO  - 用例ID: 101, 用例名称: 携带非法Content-Type请求头尝试绕过校验返回错误
+2026-06-17 18:36:35.432 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:35.432 INFO  - 请求头: {"Content-Type":"text/plain","X-Tamper-Sign":"fake123"}
+2026-06-17 18:36:35.432 INFO  - 请求体: email=test@demo.com&password=123456
+2026-06-17 18:36:35.432 INFO  - 响应状态码: 415
+2026-06-17 18:36:35.433 INFO  - 响应体: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.16","title":"Unsupported Media Type","status":415,"traceId":"00-e91296087146321c9f067015003ab160-105e4c56b51c75d3-00"}
+2026-06-17 18:36:35.433 INFO  - 执行状态: FAIL, 耗时: 4482ms, 重试次数: 0
+2026-06-17 18:36:35.433 INFO  - ====================================================
+2026-06-17 18:36:36.426 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:36:36.426 INFO  - 用例ID: 102, 用例名称: 响应返回用户邮箱与请求传入邮箱完全一致校验
+2026-06-17 18:36:36.427 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:36:36.427 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:36:36.427 INFO  - 请求体: {"email":"dependency_check@demo.com","password":"mytestpass"}
+2026-06-17 18:36:36.427 INFO  - 响应状态码: 200
+2026-06-17 18:36:36.427 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YzZlM2Y2YS1lNDBlLTRkYmYtOGY4NC1jNjVlZmU4YzA5OWYiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYxOTd9.JJXhCaWnBjrppIsz_Q48MgB8gV37DYFZF7fk7st8LrM","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"dependency_check@demo.com"}}
+2026-06-17 18:36:36.427 INFO  - 执行状态: PASS, 耗时: 988ms, 重试次数: 0
+2026-06-17 18:36:36.427 INFO  - ====================================================
+2026-06-17 18:39:51.587 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:51.587 INFO  - 用例ID: 97, 用例名称: 正常传入非空邮箱密码登录成功
+2026-06-17 18:39:51.588 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:51.588 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:39:51.588 INFO  - 请求体: {"email":"valid_user@test.com","password":"valid123456"}
+2026-06-17 18:39:51.588 INFO  - 响应状态码: 200
+2026-06-17 18:39:51.589 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhM2I4ZWY0NS0wOTdiLTQzZTktOGI3ZS0zNTg4MzZjOTk3MGYiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYzOTJ9.PnRzjS0C4zgdEUswUv1eJ9xNk_qw56_WcQ0zL23h67Y","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"valid_user@test.com"}}
+2026-06-17 18:39:51.589 INFO  - 执行状态: PASS, 耗时: 2007ms, 重试次数: 0
+2026-06-17 18:39:51.589 INFO  - ====================================================
+2026-06-17 18:39:52.528 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:52.529 INFO  - 用例ID: 98, 用例名称: 传入空邮箱登录返回错误
+2026-06-17 18:39:52.529 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:52.529 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:39:52.529 INFO  - 请求体: {"email":"","password":"123456"}
+2026-06-17 18:39:52.530 INFO  - 响应状态码: 401
+2026-06-17 18:39:52.530 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:39:52.530 INFO  - 执行状态: PASS, 耗时: 932ms, 重试次数: 0
+2026-06-17 18:39:52.531 INFO  - ====================================================
+2026-06-17 18:39:53.410 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:53.410 INFO  - 用例ID: 99, 用例名称: 邮箱密码均为最小长度1位非空字符登录成功
+2026-06-17 18:39:53.410 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:53.410 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:39:53.410 INFO  - 请求体: {"email":"a","password":"b"}
+2026-06-17 18:39:53.410 INFO  - 响应状态码: 200
+2026-06-17 18:39:53.410 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5YzNmZmM1Ny1lNWI4LTQ5NjgtYWIxYS01MTNiOTgzOWFlYWIiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYzOTR9.6zDYlxZVoc0x9Yr7GPwrNGMzqjj23jeffVH3cgOYjhk","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"a"}}
+2026-06-17 18:39:53.411 INFO  - 执行状态: PASS, 耗时: 863ms, 重试次数: 0
+2026-06-17 18:39:53.411 INFO  - ====================================================
+2026-06-17 18:39:54.174 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:54.174 INFO  - 用例ID: 100, 用例名称: 请求体缺失密码字段返回错误
+2026-06-17 18:39:54.174 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:54.174 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:39:54.174 INFO  - 请求体: {"email":"test@example.com"}
+2026-06-17 18:39:54.174 INFO  - 响应状态码: 401
+2026-06-17 18:39:54.175 INFO  - 响应体: {"status":"error","message":"Email and Password cannot be empty"}
+2026-06-17 18:39:54.175 INFO  - 执行状态: PASS, 耗时: 759ms, 重试次数: 0
+2026-06-17 18:39:54.175 INFO  - ====================================================
+2026-06-17 18:39:55.242 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:55.243 INFO  - 用例ID: 101, 用例名称: 携带非法Content-Type请求头尝试绕过校验返回错误
+2026-06-17 18:39:55.243 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:55.243 INFO  - 请求头: {"Content-Type":"text/plain","X-Tamper-Sign":"fake123"}
+2026-06-17 18:39:55.243 INFO  - 请求体: email=test@demo.com&password=123456
+2026-06-17 18:39:55.243 INFO  - 响应状态码: 415
+2026-06-17 18:39:55.243 INFO  - 响应体: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.16","title":"Unsupported Media Type","status":415,"traceId":"00-5d827a0215388e536516020b54f09b9f-a552f1bfbc4b9b28-00"}
+2026-06-17 18:39:55.243 INFO  - 执行状态: FAIL, 耗时: 1063ms, 重试次数: 0
+2026-06-17 18:39:55.244 INFO  - ====================================================
+2026-06-17 18:39:57.764 INFO  - ==================== API调用链路 ====================
+2026-06-17 18:39:57.764 INFO  - 用例ID: 102, 用例名称: 响应返回用户邮箱与请求传入邮箱完全一致校验
+2026-06-17 18:39:57.764 INFO  - 请求方式: POST, 请求URL: https://fake.jsonmockapi.com/auth/login
+2026-06-17 18:39:57.764 INFO  - 请求头: {"Content-Type":"application/json"}
+2026-06-17 18:39:57.765 INFO  - 请求体: {"email":"dependency_check@demo.com","password":"mytestpass"}
+2026-06-17 18:39:57.765 INFO  - 响应状态码: 200
+2026-06-17 18:39:57.765 INFO  - 响应体: {"status":"success","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzYTYwYmFkNS02ZDFmLTQ2MGEtYjdjZC1kOWNkMWNiYjZmOTUiLCJuYW1lIjoiTW9jayBVc2VyIiwiZW1haWwiOiJtb2NrQGV4YW1wbGUuY29tIiwiaXNzIjoibW9jay1hdXRoLXNlcnZpY2UiLCJleHAiOjE3ODE2OTYzOTZ9.Ouk6uNNFV1L3iJcvK4gBi8-1WvwG5OoizYLB4yIFxWE","expires_in":3600,"user":{"id":1,"name":"Mock User","email":"dependency_check@demo.com"}}
+2026-06-17 18:39:57.765 INFO  - 执行状态: PASS, 耗时: 2516ms, 重试次数: 0
+2026-06-17 18:39:57.765 INFO  - ====================================================

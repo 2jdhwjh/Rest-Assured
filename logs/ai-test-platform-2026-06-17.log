@@ -1,0 +1,992 @@
+2026-06-17 17:04:20.996 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 17:04:21.042 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 23680 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 17:04:21.044 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 17:04:22.639 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 17:04:22.653 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:04:22.657 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 17:04:22.658 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 17:04:22.754 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 17:04:22.755 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1496 ms
+2026-06-17 17:04:23.510 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 17:04:23.831 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 17:04:24.024 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 17:04:24.374 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:04:24.398 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 17:04:24.409 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 3.944 seconds (process running for 4.384)
+2026-06-17 17:11:53.655 [http-nio-8080-exec-2] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-17 17:11:53.655 [http-nio-8080-exec-2] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-17 17:11:53.657 [http-nio-8080-exec-2] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-06-17 17:11:53.761 [http-nio-8080-exec-2] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-17 17:11:53.977 [http-nio-8080-exec-2] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2909b114
+2026-06-17 17:11:53.979 [http-nio-8080-exec-2] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-17 17:12:20.899 [http-nio-8080-exec-2] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:12:20.901 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - AI生成用例原始响应(length=1142): [
+    {"caseName":"正向-合法请求获取全部帖子列表", "caseType":"positive", "priority":"P0", "requestMethod":"GET", "requestUrl":"https://jsonplaceholder.typicode.com/posts", "requestHeaders":"{\"Content-Type\":\"application/json\"}", "requestBody":"{}", "requestParams":"{}", "assertRules":"[{\"type\":\"status\",\"expected\":200},{\"type\":\"responseType\",\"expected\":\"array\"},{\"type\":\"fieldCheck\",\"expected\":\"each item has userId(int), id(int), title(string), body(string)\"}]"},
+    {"caseName":"反向-使用...
+2026-06-17 17:12:20.902 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 解析到3个用例对象
+2026-06-17 17:12:20.903 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:12:20.903 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:12:20.904 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:12:20.904 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:12:20.904 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:12:20.905 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - [generate] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:12:20.970 [http-nio-8080-exec-2] INFO  [] c.t.platform.controller.AiController - AI用例生成完成: model=null, apiDocId=1, 生成3条, 入库3条, 失败0条, 跳过0条
+2026-06-17 17:13:34.260 [http-nio-8080-exec-6] INFO  [] c.t.p.service.impl.AiRagServiceImpl - RAG上下文构建完成: 相似接口5个, 优质模板4个, 执行模式0个
+2026-06-17 17:13:34.261 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - RAG上下文已构建，开始增强生成
+2026-06-17 17:13:58.604 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:13:58.605 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - AI自动决定用例数量: 6
+2026-06-17 17:14:32.481 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:14:32.486 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - RAG增强生成原始响应(length=3055): [
+    {
+        "caseName": "正向-正常发起GET请求获取所有帖子列表成功",
+        "caseType": "positive",
+        "priority": "P0",
+        "requestMethod": "GET",
+        "requestUrl": "https://jsonplaceholder.typicode.com/posts",
+        "requestHeaders": "{\"Content-Type\":\"application/json\"}",
+        "requestBody": "{}",
+        "requestParams": "{}",
+        "assertRules": "[{\"type\":\"status\",\"expected\":200},{\"type\":\"json\",\"path\":\"$.[0].userId\",\"expected\":1},{\"type\":\"not_null\",\"path\":\"...
+2026-06-17 17:14:32.490 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 解析到6个用例对象
+2026-06-17 17:14:32.491 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.493 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:32.495 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.497 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:32.499 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.500 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:32.502 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.503 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:32.503 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.503 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:32.503 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:14:32.504 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:14:46.217 [http-nio-8080-exec-5] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:267)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:127)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68)
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:507)
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1283)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1065)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 17:16:14.380 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.AiRagServiceImpl - RAG上下文构建完成: 相似接口5个, 优质模板4个, 执行模式0个
+2026-06-17 17:16:40.578 [http-nio-8080-exec-4] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:16:40.579 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - AI决策用例数量: apiDocId=1, count=6
+2026-06-17 17:19:11.791 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 17:19:11.830 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 5100 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 17:19:11.831 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 17:19:13.201 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 17:19:13.210 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:19:13.212 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 17:19:13.213 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 17:19:13.295 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 17:19:13.296 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1280 ms
+2026-06-17 17:19:14.001 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 17:19:14.236 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 17:19:14.404 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 17:19:14.732 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:19:14.739 [main] WARN  [] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-06-17 17:19:14.760 [main] INFO  [] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-17 17:19:14.776 [main] ERROR [] o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-06-17 17:19:30.096 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-17 17:19:30.098 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-17 17:19:36.927 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 17:19:36.967 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 23948 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 17:19:36.968 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 17:19:38.383 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 17:19:38.392 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:19:38.394 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 17:19:38.395 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 17:19:38.476 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 17:19:38.478 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1300 ms
+2026-06-17 17:19:39.167 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 17:19:39.407 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 17:19:39.589 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 17:19:39.939 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:19:39.956 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 17:19:39.965 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 3.486 seconds (process running for 3.887)
+2026-06-17 17:29:21.796 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 17:29:21.844 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 22740 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 17:29:21.844 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 17:29:23.477 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 17:29:23.492 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:29:23.496 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 17:29:23.496 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 17:29:23.603 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 17:29:23.604 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1524 ms
+2026-06-17 17:29:24.372 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 17:29:24.710 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 17:29:24.885 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 17:29:25.270 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 17:29:25.300 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 17:29:25.312 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 4.042 seconds (process running for 4.458)
+2026-06-17 17:31:10.641 [http-nio-8080-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-17 17:31:10.642 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-17 17:31:10.643 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-17 17:31:11.180 [http-nio-8080-exec-1] WARN  [] o.s.core.utils.PropertyResolverUtils - Could not resolve placeholder 'varName' in value "公共变量管理，用例中通过${varName}引用"
+2026-06-17 17:31:11.469 [http-nio-8080-exec-1] WARN  [] o.s.core.utils.PropertyResolverUtils - Could not resolve placeholder 'varName' in value "公共变量管理，用例中通过${varName}引用"
+2026-06-17 17:31:11.860 [http-nio-8080-exec-1] WARN  [] o.s.core.utils.PropertyResolverUtils - Could not resolve placeholder 'varName' in value "公共变量管理，用例中通过${varName}引用"
+2026-06-17 17:31:12.025 [http-nio-8080-exec-1] WARN  [] o.s.core.utils.PropertyResolverUtils - Could not resolve placeholder 'varName' in value "公共变量管理，用例中通过${varName}引用"
+2026-06-17 17:31:12.073 [http-nio-8080-exec-1] INFO  [] o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 1373 ms
+2026-06-17 17:31:12.713 [http-nio-8080-exec-2] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 17:31:43.739 [http-nio-8080-exec-3] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api-doc.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 17:31:44.145 [http-nio-8080-exec-5] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 17:31:49.945 [http-nio-8080-exec-7] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 17:31:58.324 [http-nio-8080-exec-8] INFO  [] c.t.p.s.impl.FileParseServiceImpl - 文件解析开始: fileName=login_test.txt, extension=txt, size=2322bytes
+2026-06-17 17:31:58.353 [http-nio-8080-exec-8] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-17 17:31:58.550 [http-nio-8080-exec-8] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@638a22c9
+2026-06-17 17:31:58.552 [http-nio-8080-exec-8] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-17 17:32:19.296 [http-nio-8080-exec-8] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:32:19.299 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - 解析到1个接口定义 (来源: login_test.txt)
+2026-06-17 17:32:55.839 [http-nio-8080-exec-8] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:32:55.841 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 解析到6个用例对象
+2026-06-17 17:32:55.842 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.842 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.842 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.842 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.843 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.844 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:32:55.844 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:32:55.902 [http-nio-8080-exec-8] INFO  [] c.t.platform.controller.AiController - 批量AI生成完成: 导入1个接口, 生成6条用例, 入库6条
+2026-06-17 17:33:50.952 [http-nio-8080-exec-9] INFO  [] c.t.p.service.impl.AiRagServiceImpl - RAG上下文构建完成: 相似接口5个, 优质模板4个, 执行模式0个
+2026-06-17 17:33:50.953 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - RAG上下文已构建，开始增强生成
+2026-06-17 17:34:09.801 [http-nio-8080-exec-9] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:34:09.802 [http-nio-8080-exec-9] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - AI自动决定用例数量: 6
+2026-06-17 17:34:55.237 [http-nio-8080-exec-9] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 17:34:55.238 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - RAG增强生成原始响应(length=2948): [
+    {
+        "caseName": "正向-正常无参调用获取所有帖子列表成功",
+        "caseType": "positive",
+        "priority": "P0",
+        "requestMethod": "GET",
+        "requestUrl": "https://jsonplaceholder.typicode.com/posts",
+        "requestHeaders": "{\"Content-Type\":\"application/json\"}",
+        "requestBody": "{}",
+        "requestParams": "{}",
+        "assertRules": "[{\"type\":\"status\",\"expected\":200},{\"type\":\"is_array\",\"path\":\"$\"},{\"type\":\"not_null\",\"path\":\"$[0].title\"}]"
+    },
+  ...
+2026-06-17 17:34:55.239 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 解析到6个用例对象
+2026-06-17 17:34:55.239 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.239 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.240 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:34:55.241 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.241 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:34:55.241 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 17:34:55.241 [http-nio-8080-exec-9] INFO  [] c.t.platform.controller.AiController - [rag-generate] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 17:38:34.135 [http-nio-8080-exec-1] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[897d1d2838824d63bd820164a75bc62d]生成报告...
+2026-06-17 17:38:34.163 [http-nio-8080-exec-1] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/897d1d2838824d63bd820164a75bc62d, 共6条用例结果
+2026-06-17 17:38:34.518 [http-nio-8080-exec-1] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-897d1d2838824d63bd820164a75bc62d.html
+2026-06-17 17:38:34.519 [http-nio-8080-exec-1] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[897d1d2838824d63bd820164a75bc62d]报告生成完成 - Allure结果:6个, ExtentReport:target/extent-reports/report-897d1d2838824d63bd820164a75bc62d.html
+2026-06-17 18:01:23.908 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-17 18:01:23.911 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-17 18:01:36.184 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 18:01:36.226 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 21232 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 18:01:36.227 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 18:01:37.699 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 18:01:37.712 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:01:37.716 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 18:01:37.717 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 18:01:37.809 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 18:01:37.810 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1377 ms
+2026-06-17 18:01:38.544 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 18:01:38.821 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 18:01:38.969 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 18:01:39.337 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:01:39.363 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 18:01:39.374 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 3.656 seconds (process running for 4.056)
+2026-06-17 18:01:56.555 [http-nio-8080-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-17 18:01:56.559 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-17 18:01:56.581 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 19 ms
+2026-06-17 18:01:57.352 [http-nio-8080-exec-2] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 18:02:31.365 [http-nio-8080-exec-4] INFO  [] c.t.p.s.impl.FileParseServiceImpl - 文件解析开始: fileName=login_test.txt, extension=txt, size=2322bytes
+2026-06-17 18:02:31.392 [http-nio-8080-exec-4] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-17 18:02:31.605 [http-nio-8080-exec-4] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2af810c2
+2026-06-17 18:02:31.607 [http-nio-8080-exec-4] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-17 18:02:55.886 [http-nio-8080-exec-4] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 18:02:55.891 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - 解析到1个接口定义 (来源: login_test.txt)
+2026-06-17 18:03:40.488 [http-nio-8080-exec-4] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 18:03:40.491 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 解析到6个用例对象
+2026-06-17 18:03:40.491 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.491 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.492 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.492 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.492 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.492 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.493 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.493 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.493 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.493 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.494 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-17 18:03:40.495 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:03:40.546 [http-nio-8080-exec-4] INFO  [] c.t.platform.controller.AiController - 批量AI生成完成: 导入1个接口, 生成6条用例, 入库6条
+2026-06-17 18:05:50.863 [http-nio-8080-exec-7] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[c88415068cf34eaf890307844eafa38a]生成报告...
+2026-06-17 18:05:50.897 [http-nio-8080-exec-7] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/c88415068cf34eaf890307844eafa38a, 共6条用例结果
+2026-06-17 18:05:51.284 [http-nio-8080-exec-7] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-c88415068cf34eaf890307844eafa38a.html
+2026-06-17 18:05:51.284 [http-nio-8080-exec-7] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[c88415068cf34eaf890307844eafa38a]报告生成完成 - Allure结果:6个, ExtentReport:target/extent-reports/report-c88415068cf34eaf890307844eafa38a.html
+2026-06-17 18:15:51.353 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-17 18:15:51.360 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-17 18:16:15.055 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 18:16:15.101 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 4696 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 18:16:15.102 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 18:16:16.767 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 18:16:16.781 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:16:16.783 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 18:16:16.784 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 18:16:16.874 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 18:16:16.876 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1546 ms
+2026-06-17 18:16:17.945 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 18:16:18.241 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 18:16:18.638 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 18:16:19.209 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:16:19.234 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 18:16:19.246 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 4.713 seconds (process running for 5.164)
+2026-06-17 18:18:20.536 [http-nio-8080-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-17 18:18:20.537 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-17 18:18:20.540 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-17 18:18:20.848 [http-nio-8080-exec-2] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 18:18:33.787 [http-nio-8080-exec-3] INFO  [] c.t.p.s.impl.FileParseServiceImpl - 文件解析开始: fileName=login_test.txt, extension=txt, size=2322bytes
+2026-06-17 18:18:33.810 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-17 18:18:33.986 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4634fcef
+2026-06-17 18:18:33.989 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-17 18:19:05.313 [http-nio-8080-exec-3] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 18:19:05.316 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - 解析到1个接口定义 (来源: login_test.txt)
+2026-06-17 18:19:43.765 [http-nio-8080-exec-3] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-17 18:19:43.770 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 解析到6个用例对象
+2026-06-17 18:19:43.771 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.771 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.772 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.774 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.774 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.774 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.774 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.775 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.775 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.775 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.776 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestParams, requestBody, assertRules]
+2026-06-17 18:19:43.776 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-17 18:19:43.822 [http-nio-8080-exec-3] INFO  [] c.t.platform.controller.AiController - 批量AI生成完成: 导入1个接口, 生成6条用例, 入库6条
+2026-06-17 18:21:53.651 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[4c6bd117ec304068ba59df0451be6f9b]生成报告...
+2026-06-17 18:21:53.684 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/4c6bd117ec304068ba59df0451be6f9b, 共6条用例结果
+2026-06-17 18:21:54.006 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-4c6bd117ec304068ba59df0451be6f9b.html
+2026-06-17 18:21:54.007 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[4c6bd117ec304068ba59df0451be6f9b]报告生成完成 - Allure结果:6个, ExtentReport:target/extent-reports/report-4c6bd117ec304068ba59df0451be6f9b.html
+2026-06-17 18:35:01.482 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-17 18:35:01.488 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-17 18:35:09.330 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-17 18:35:09.380 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 24916 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-17 18:35:09.381 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-17 18:35:10.883 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-17 18:35:10.895 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:35:10.898 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-17 18:35:10.899 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-17 18:35:10.994 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-17 18:35:10.995 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1401 ms
+2026-06-17 18:35:11.764 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - 从文件加载0条Mock规则
+2026-06-17 18:35:12.027 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock启动失败
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:48)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-17 18:35:12.185 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-17 18:35:12.546 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-17 18:35:12.572 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-17 18:35:12.582 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 3.71 seconds (process running for 4.109)
+2026-06-17 18:35:28.706 [http-nio-8080-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-17 18:35:28.707 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-17 18:35:28.708 [http-nio-8080-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-17 18:35:29.017 [http-nio-8080-exec-2] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-17 18:35:43.699 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-17 18:35:43.909 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2c2e937b
+2026-06-17 18:35:43.910 [http-nio-8080-exec-3] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-17 18:36:36.462 [http-nio-8080-exec-5] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[25277c65dee94031aba94bef6c703d95]生成报告...
+2026-06-17 18:36:36.497 [http-nio-8080-exec-5] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/25277c65dee94031aba94bef6c703d95, 共6条用例结果
+2026-06-17 18:36:36.825 [http-nio-8080-exec-5] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-25277c65dee94031aba94bef6c703d95.html
+2026-06-17 18:36:36.825 [http-nio-8080-exec-5] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[25277c65dee94031aba94bef6c703d95]报告生成完成 - Allure结果:6个, ExtentReport:target/extent-reports/report-25277c65dee94031aba94bef6c703d95.html
+2026-06-17 18:39:57.776 [http-nio-8080-exec-2] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[1550d7d9e78244e4ab7d65e4151a4938]生成报告...
+2026-06-17 18:39:57.801 [http-nio-8080-exec-2] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/1550d7d9e78244e4ab7d65e4151a4938, 共6条用例结果
+2026-06-17 18:39:57.851 [http-nio-8080-exec-2] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-1550d7d9e78244e4ab7d65e4151a4938.html
+2026-06-17 18:39:57.851 [http-nio-8080-exec-2] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[1550d7d9e78244e4ab7d65e4151a4938]报告生成完成 - Allure结果:6个, ExtentReport:target/extent-reports/report-1550d7d9e78244e4ab7d65e4151a4938.html

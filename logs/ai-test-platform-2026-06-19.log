@@ -1,0 +1,171 @@
+2026-06-19 00:14:49.833 [http-nio-8080-exec-7] INFO  [] c.t.p.s.impl.FileParseServiceImpl - 文件解析开始: fileName=认证登录.md, extension=md, size=3937bytes
+2026-06-19 00:15:21.156 [http-nio-8080-exec-7] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-19 00:15:21.159 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - 解析到1个接口定义 (来源: 认证登录.md)
+2026-06-19 00:15:21.183 [http-nio-8080-exec-7] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 用例数量自动调整: 请求0个 → 5个 (响应场景2个 + 至少3条补充)
+2026-06-19 00:16:09.688 [http-nio-8080-exec-7] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-19 00:16:09.691 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 解析到5个用例对象
+2026-06-19 00:16:09.692 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-19 00:16:09.692 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-19 00:16:09.693 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-19 00:16:09.693 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-19 00:16:09.695 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-19 00:16:09.695 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-19 00:16:09.697 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-19 00:16:09.697 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-19 00:16:09.698 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-19 00:16:09.698 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - [import-[认证登录接口]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-19 00:16:09.743 [http-nio-8080-exec-7] INFO  [] c.t.platform.controller.AiController - 批量AI生成完成: 导入1个接口, 生成5条用例, 入库5条
+2026-06-19 00:19:43.492 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-19 00:19:43.555 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - Starting TestCaseExecutor using Java 17 with PID 25312 (D:\JavaProject\Rest-Assured\target\test-classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-19 00:19:43.555 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - The following 1 profile is active: "dev"
+2026-06-19 00:19:46.141 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - Loaded 0 mock rules from file
+2026-06-19 00:19:46.486 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock failed to start on port 9999
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:55)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$3(SpringBootContextLoader.java:137)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:553)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:137)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:108)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:225)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:152)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:130)
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.injectDependencies(DependencyInjectionTestExecutionListener.java:142)
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.prepareTestInstance(DependencyInjectionTestExecutionListener.java:98)
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
+	at org.springframework.test.context.testng.AbstractTestNGSpringContextTests.springTestContextPrepareTestInstance(AbstractTestNGSpringContextTests.java:119)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+	at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+	at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+	at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:739)
+	at org.testng.TestRunner.run(TestRunner.java:614)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-06-19 00:19:46.957 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - Started TestCaseExecutor in 3.848 seconds (process running for 5.464)
+2026-06-19 00:19:46.972 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 从JVM参数读取模块名: 认证登录模块
+2026-06-19 00:19:46.972 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 未配置执行范围，默认全量执行
+2026-06-19 00:19:46.973 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:19:46.973 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - AI测试平台 - 动态用例执行引擎启动
+2026-06-19 00:19:46.974 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 环境: dev
+2026-06-19 00:19:46.974 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 模块过滤: [认证登录模块]
+2026-06-19 00:19:46.974 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 执行范围: full (全量执行)
+2026-06-19 00:19:46.974 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 失败重试次数: 2
+2026-06-19 00:19:46.975 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:19:49.188 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 开始执行: testSmokeExecute ==========
+2026-06-19 00:19:49.193 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 开始执行冒烟测试(仅P0)...
+2026-06-19 00:19:49.200 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-19 00:19:49.366 [main] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@65b07b9
+2026-06-19 00:19:49.369 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-19 00:19:49.450 [main] INFO  [] c.t.p.s.impl.TestExecuteServiceImpl - 冒烟测试过滤: 2/5 条用例 (P0)
+2026-06-19 00:19:56.651 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[d21377fd297843439a4205825a4c7cc6]生成报告...
+2026-06-19 00:19:56.678 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/d21377fd297843439a4205825a4c7cc6, 共2条用例结果
+2026-06-19 00:19:57.053 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-d21377fd297843439a4205825a4c7cc6.html
+2026-06-19 00:19:57.053 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[d21377fd297843439a4205825a4c7cc6]报告生成完成 - Allure结果:2个, ExtentReport:target/extent-reports/report-d21377fd297843439a4205825a4c7cc6.html
+2026-06-19 00:19:57.058 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 冒烟测试完成 - 总计:2 通过:2 失败:0
+2026-06-19 00:19:57.061 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 执行成功: testSmokeExecute ==========
+2026-06-19 00:19:57.087 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 测试套件执行完成，总耗时: 14084ms ==========
+2026-06-19 00:19:57.088 [main] INFO  [] c.t.p.engine.AllureTestNgListener - 通过: 1, 失败: 0, 跳过: 0
+2026-06-19 00:19:57.097 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 测试套件开始执行 ==========
+2026-06-19 00:19:57.098 [main] INFO  [] org.testng.internal.Utils - [Utils] DynamicGraphHelper.createDynamicGraph() took 0 ms.
+2026-06-19 00:19:57.102 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 从JVM参数读取模块名: 认证登录模块
+2026-06-19 00:19:57.102 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 未配置执行范围，默认全量执行
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - AI测试平台 - 动态用例执行引擎启动
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 环境: dev
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 模块过滤: [认证登录模块]
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 执行范围: full (全量执行)
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 失败重试次数: 2
+2026-06-19 00:19:57.103 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:19:57.110 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 开始执行: testExecuteByModules ==========
+2026-06-19 00:19:57.112 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 开始执行测试用例(范围: 全量)...
+2026-06-19 00:20:59.915 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[742f46176a26459ba1a239992cdc8aa9]生成报告...
+2026-06-19 00:20:59.940 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/742f46176a26459ba1a239992cdc8aa9, 共5条用例结果
+2026-06-19 00:21:00.009 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-742f46176a26459ba1a239992cdc8aa9.html
+2026-06-19 00:21:00.009 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[742f46176a26459ba1a239992cdc8aa9]报告生成完成 - Allure结果:5个, ExtentReport:target/extent-reports/report-742f46176a26459ba1a239992cdc8aa9.html
+2026-06-19 00:21:00.010 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:21:00.010 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 测试执行完成 - 批次号: 742f46176a26459ba1a239992cdc8aa9
+2026-06-19 00:21:00.010 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 总计: 5 | 通过: 4 | 失败: 1 | 跳过: 0 | 通过率: 80.00%
+2026-06-19 00:21:00.010 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 总耗时: 62780ms
+2026-06-19 00:21:00.010 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - ==========================================================
+2026-06-19 00:21:00.013 [main] ERROR [] c.t.platform.engine.TestCaseExecutor - 存在1个失败用例！
+2026-06-19 00:21:00.015 [main] ERROR [] c.t.p.engine.AllureTestNgListener - ========== 执行失败: testExecuteByModules ==========
+2026-06-19 00:21:00.038 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 开始执行: testSmokeExecute ==========
+2026-06-19 00:21:00.039 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 开始执行冒烟测试(仅P0)...
+2026-06-19 00:21:00.047 [main] INFO  [] c.t.p.s.impl.TestExecuteServiceImpl - 冒烟测试过滤: 2/5 条用例 (P0)
+2026-06-19 00:21:04.005 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[451a73268e0e40c7b4bf4555a18d81bf]生成报告...
+2026-06-19 00:21:04.018 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/451a73268e0e40c7b4bf4555a18d81bf, 共2条用例结果
+2026-06-19 00:21:04.070 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-451a73268e0e40c7b4bf4555a18d81bf.html
+2026-06-19 00:21:04.071 [main] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[451a73268e0e40c7b4bf4555a18d81bf]报告生成完成 - Allure结果:2个, ExtentReport:target/extent-reports/report-451a73268e0e40c7b4bf4555a18d81bf.html
+2026-06-19 00:21:04.071 [main] INFO  [] c.t.platform.engine.TestCaseExecutor - 冒烟测试完成 - 总计:2 通过:2 失败:0
+2026-06-19 00:21:04.072 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 执行成功: testSmokeExecute ==========
+2026-06-19 00:21:04.078 [main] INFO  [] c.t.p.engine.AllureTestNgListener - ========== 测试套件执行完成，总耗时: 66980ms ==========
+2026-06-19 00:21:04.078 [main] INFO  [] c.t.p.engine.AllureTestNgListener - 通过: 1, 失败: 1, 跳过: 0
+2026-06-19 00:21:04.146 [main] INFO  [] org.testng.internal.Utils - [TestNG] Time taken by com.test.platform.engine.ExtentReportListener@7f2d681a: 62 ms
+2026-06-19 00:21:04.147 [main] INFO  [] org.testng.internal.Utils - [TestNG] Time taken by org.testng.internal.ExitCodeListener@50588ef6: 0 ms
+2026-06-19 00:21:04.198 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-19 00:21:04.205 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

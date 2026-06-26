@@ -1,0 +1,37 @@
+# ============================================================
+# AI测试平台 - docker-compose.yml
+# 仅部署应用服务（数据库使用本机MySQL，需提前建好库和表）
+# 启动: docker-compose up -d
+# 停止: docker-compose down
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ---------- 测试平台应用 ----------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test-platform-app
+    restart: unless-stopped
+    environment:
+      # 数据库连接 → 指向宿主机MySQL（host.docker.internal）
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/ai_test_platform?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456      # 改为你本机MySQL密码
+      SPRING_PROFILES_ACTIVE: dev
+      TZ: Asia/Shanghai
+      JAVA_OPTS: "-Xms512m -Xmx1024m"
+    ports:
+      - "8080:8080"
+    volumes:
+      - app_logs:/app/logs
+      - app_reports:/app/reports
+
+# ---------- 持久化存储 ----------
+volumes:
+  app_logs:
+    name: test-platform-logs
+  app_reports:
+    name: test-platform-reports

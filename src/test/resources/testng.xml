@@ -1,0 +1,34 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AI测试平台 - 动态用例执行套件" parallel="false" verbose="2">
+    <!-- 监听器配置 -->
+    <listeners>
+        <listener class-name="com.test.platform.engine.AllureTestNgListener"/>
+        <listener class-name="com.test.platform.engine.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ==================== 冒烟测试 ==================== -->
+    <test name="冒烟测试" verbose="2">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.test.platform.engine.TestCaseExecutor"/>
+        </classes>
+    </test>
+
+    <!-- ==================== 全量测试（按模块过滤） ==================== -->
+    <!-- 通过 -Dtest.modules=user,order 设置模块名，未设置则执行所有启用用例 -->
+    <test name="全量测试" verbose="2">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="full"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.test.platform.engine.TestCaseExecutor"/>
+        </classes>
+    </test>
+</suite>

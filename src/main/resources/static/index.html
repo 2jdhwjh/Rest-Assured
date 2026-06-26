@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI测试平台 - API Workbench</title>
+    <style>
+        :root {
+            --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        }
+
+        /* ===== Light Theme (Postman风格) ===== */
+        [data-theme="light"] {
+            --bg: #f0f1f3;
+            --bg-surface: #ffffff;
+            --bg-hover: #f2f3f5;
+            --bg-input: #fafbfc;
+            --border: #e2e4e8;
+            --text: #1e1e1e;
+            --text-muted: #6b7280;
+            --accent: #ff6c37;
+            --accent-hover: #e85d2c;
+            --accent-light: #fff3ef;
+            --success: #26b47f;
+            --danger: #e53935;
+            --method-get: #097bed;
+            --method-post: #26b47f;
+            --method-put: #f5a623;
+            --method-delete: #e53935;
+            --method-bg-get: rgba(9,123,237,0.08);
+            --method-bg-post: rgba(38,180,127,0.08);
+            --method-bg-put: rgba(245,166,35,0.08);
+            --method-bg-delete: rgba(229,57,53,0.08);
+            --json-key: #0b7bff;
+            --json-string: #0d9e5a;
+            --json-number: #e06c00;
+            --json-bool: #c41a5c;
+            --json-null: #0b7bff;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-md: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        /* ===== Dark Theme ===== */
+        [data-theme="dark"] {
+            --bg: #1a1b1e;
+            --bg-surface: #25262b;
+            --bg-hover: #2c2e33;
+            --bg-input: #1f2025;
+            --border: #373a40;
+            --text: #c1c2c5;
+            --text-muted: #909296;
+            --accent: #ff6c37;
+            --accent-hover: #ff8255;
+            --accent-light: #3d2c24;
+            --success: #26b47f;
+            --danger: #e53935;
+            --method-get: #5c9ce6;
+            --method-post: #26b47f;
+            --method-put: #f5a623;
+            --method-delete: #e53935;
+            --method-bg-get: rgba(92,156,230,0.12);
+            --method-bg-post: rgba(38,180,127,0.12);
+            --method-bg-put: rgba(245,166,35,0.12);
+            --method-bg-delete: rgba(229,57,53,0.12);
+            --json-key: #6db3f2;
+            --json-string: #4ec98a;
+            --json-number: #f08c3a;
+            --json-bool: #e0557a;
+            --json-null: #6db3f2;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.15);
+            --shadow-md: 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .sidebar-header {
+            padding: 20px 18px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sidebar-header .logo {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .sidebar-header .subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .sidebar-section {
+            padding: 14px 18px 4px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .endpoint-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 8px;
+        }
+        .endpoint-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.12s;
+            margin-bottom: 1px;
+        }
+        .endpoint-item:hover { background: var(--bg-hover); }
+        .endpoint-item.active { background: var(--accent-light); }
+        .endpoint-item .method-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 3px;
+            min-width: 46px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .method-GET    { background: var(--method-bg-get); color: var(--method-get); }
+        .method-POST   { background: var(--method-bg-post); color: var(--method-post); }
+        .method-PUT    { background: var(--method-bg-put); color: var(--method-put); }
+        .method-DELETE { background: var(--method-bg-delete); color: var(--method-delete); }
+        .endpoint-item .path {
+            font-size: 12px;
+            font-family: var(--font-mono);
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-footer {
+            padding: 10px 18px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .topbar {
+            padding: 0 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-surface);
+            min-height: 40px;
+        }
+        .topbar .tab {
+            padding: 10px 14px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.12s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .topbar .tab:hover { color: var(--text); }
+        .topbar .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+        .theme-btn {
+            margin-left: auto;
+            width: 32px; height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+        .request-bar {
+            display: flex;
+            align-items: stretch;
+            padding: 14px 20px 10px;
+            gap: 8px;
+        }
+        .method-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            min-width: 96px;
+            font-family: var(--font-mono);
+        }
+        .url-input {
+            flex: 1;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 13px;
+            font-family: var(--font-mono);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        .url-input:focus { border-color: var(--accent); }
+        .send-btn {
+            padding: 8px 24px;
+            background: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.12s;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+        .send-btn:hover { background: var(--accent-hover); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .tab-panels {
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .tab-section {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            overflow: hidden;
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+        }
+        .tab-section-header {
+            padding: 7px 14px;
+            background: var(--bg-surface);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+        .tab-section-header:hover { color: var(--text); }
+        .tab-section-body {
+            display: none;
+            padding: 8px 10px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .tab-section.open .tab-section-body { display: block; }
+
+        /* --- KV Editor --- */
+        .kv-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 4px;
+            align-items: center;
+        }
+        .kv-row input {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 12px;
+            font-family: var(--font-mono);
+            outline: none;
+            flex: 1;
+        }
+        .kv-row input:focus { border-color: var(--accent); }
+        .kv-row input.kv-key { flex: 2; }
+        .kv-row input.kv-val { flex: 3; }
+        .kv-row .kv-del {
+            width: 26px; height: 26px;
+            border: none; border-radius: 3px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 15px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .kv-row .kv-del:hover { color: var(--danger); background: rgba(194,90,90,0.08); }
+        .kv-add {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+        .kv-add:hover { color: var(--text); border-color: var(--accent); }
+
+        /* --- Body Editor --- */
+        .body-editor {
+            width: 100%;
+            min-height: 130px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 12px;
+            font-family: var(--font-mono);
+            outline: none;
+            resize: vertical;
+            tab-size: 2;
+            line-height: 1.6;
+        }
+        .body-editor:focus { border-color: var(--accent); }
+
+        /* --- File Upload --- */
+        .file-upload-section {
+            display: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            overflow: hidden;
+        }
+        .file-upload-section.show { display: block; }
+        .file-upload-area {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .file-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-input-label {
+            padding: 8px 18px;
+            background: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.12s;
+            white-space: nowrap;
+        }
+        .file-input-label:hover { background: var(--accent-hover); }
+        .file-input-hidden { display: none; }
+        .file-name-display {
+            flex: 1;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-input);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-family: var(--font-mono);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .file-upload-params {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .file-upload-params label {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .file-upload-params input,
+        .file-upload-params select {
+            padding: 5px 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 11px;
+            font-family: var(--font-mono);
+            outline: none;
+        }
+        .file-upload-params input:focus,
+        .file-upload-params select:focus { border-color: var(--accent); }
+        .file-upload-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- Guide Panel --- */
+        .guide-panel {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+            display: none;
+            box-shadow: var(--shadow-md);
+        }
+        .guide-panel.show { display: block; }
+        .guide-panel h3 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .guide-panel .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 6px;
+        }
+        .guide-panel .step {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 10px 12px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+        .guide-panel .step .step-num {
+            display: inline-block;
+            min-width: 18px;
+            text-align: center;
+            color: var(--accent);
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        /* --- Response Area --- */
+        .response-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            min-height: 0;
+            box-shadow: var(--shadow-sm);
+            background: var(--bg-surface);
+        }
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 14px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .response-status {
+            font-size: 11px;
+            font-weight: 600;
+            font-family: var(--font-mono);
+        }
+        .response-status.success { color: var(--success); }
+        .response-status.error { color: var(--danger); }
+        .response-status.redirect { color: var(--method-put); }
+        .response-time, .response-size {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+        .response-tabs {
+            display: flex;
+            gap: 2px;
+            margin-left: auto;
+        }
+        .response-tab {
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+        .response-tab:hover { color: var(--text); }
+        .response-tab.active { color: var(--text); background: var(--bg-hover); }
+        .response-body {
+            flex: 1;
+            overflow: auto;
+            padding: 14px 18px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .response-body.error-text { color: var(--danger); }
+        .response-body.placeholder {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            padding-top: 80px;
+            line-height: 2;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* --- JSON Syntax Highlight --- */
+        .json-key   { color: var(--json-key); }
+        .json-string{ color: var(--json-string); }
+        .json-number{ color: var(--json-number); }
+        .json-bool  { color: var(--json-bool); }
+        .json-null  { color: var(--json-null); }
+    </style>
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">API Workbench</div>
+        <div class="subtitle">接口测试工作台</div>
+    </div>
+    <div class="sidebar-section">平台接口</div>
+    <div class="endpoint-list" id="endpointList"></div>
+    <div class="sidebar-footer">
+        Ctrl+Enter 发送请求<br>
+        点击左侧接口自动填充
+    </div>
+</aside>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+    <!-- Top Tab Bar -->
+    <div class="topbar">
+        <span class="tab active" onclick="showGuidePanel()">操作指南</span>
+        <span class="tab active">请求</span>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切换主题">☀</button>
+    </div>
+
+    <!-- ========== GUIDE PANEL ========== -->
+    <div class="guide-panel show" id="guidePanel">
+        <h3>快速上手</h3>
+        <div class="steps">
+            <div class="step">
+                <span class="step-num">1</span> <strong>配置AI模型</strong><br>
+                <span style="color:var(--text-muted);font-size:11px;">进入「AI模型配置」→ POST /api/ai-model → 填入豆包API Key和接入点ID</span>
+            </div>
+            <div class="step">
+                <span class="step-num">2</span> <strong>配置环境</strong><br>
+                <span style="color:var(--text-muted);font-size:11px;">进入「环境管理」→ POST /api/env → 添加 dev/test/staging 三套环境</span>
+            </div>
+            <div class="step">
+                <span class="step-num">3</span> <strong>导入接口文档</strong><br>
+                <span style="color:var(--text-muted);font-size:11px;">POST /api/api-doc/import → 上传 Swagger/OpenAPI JSON → 自动解析所有接口</span>
+            </div>
+            <div class="step">
+                <span class="step-num">4</span> <strong>AI生成用例</strong><br>
+                <span style="color:var(--text-muted);font-size:11px;">POST /api/ai/import-and-generate → 上传接口文件 → AI自动生成多场景用例</span>
+            </div>
+            <div class="step">
+                <span class="step-num">5</span> <strong>执行 &amp; 查看报告</strong><br>
+                <span style="color:var(--text-muted);font-size:11px;">POST /api/execute/run → 执行测试 → GET /api/report/records → 查看Allure报告</span>
+            </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted);line-height:1.8;">
+            左侧点击任意接口即可填充请求参数。也可以直接在地址栏输入任意URL测试外部接口。<br>
+            <strong>Swagger UI</strong>: <a href="/swagger-ui/index.html" target="_blank" style="color:var(--accent);">/swagger-ui/index.html</a> &nbsp;|&nbsp;
+            <strong>OpenAPI JSON</strong>: <a href="/v3/api-docs" target="_blank" style="color:var(--accent);">/v3/api-docs</a>
+        </div>
+    </div>
+
+    <!-- Request Bar -->
+    <div class="request-bar">
+        <select class="method-select" id="methodSelect">
+            <option value="GET">GET</option>
+            <option value="POST" selected>POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+            <option value="PATCH">PATCH</option>
+            <option value="HEAD">HEAD</option>
+            <option value="OPTIONS">OPTIONS</option>
+        </select>
+        <input class="url-input" id="urlInput" type="text" placeholder="输入请求 URL，例如 http://localhost:8080/api/test-case/page" />
+        <button class="send-btn" id="sendBtn" onclick="sendRequest()">Send</button>
+    </div>
+
+    <!-- Request Detail Tabs -->
+    <div class="tab-panels">
+        <!-- Headers -->
+        <div class="tab-section open" id="headersSection">
+            <div class="tab-section-header" onclick="toggleSection('headersSection')">
+                Headers
+            </div>
+            <div class="tab-section-body">
+                <div id="headersContainer">
+                    <div class="kv-row">
+                        <input class="kv-key" placeholder="Header 名称" value="Content-Type" />
+                        <input class="kv-val" placeholder="Header 值" value="application/json" />
+                        <button class="kv-del" onclick="removeKvRow(this)">×</button>
+                    </div>
+                </div>
+                <button class="kv-add" onclick="addKvRow('headersContainer')">+ 添加 Header</button>
+            </div>
+        </div>
+
+        <!-- Query Params -->
+        <div class="tab-section" id="paramsSection">
+            <div class="tab-section-header" onclick="toggleSection('paramsSection')">
+                Params
+            </div>
+            <div class="tab-section-body">
+                <div id="paramsContainer"></div>
+                <button class="kv-add" onclick="addKvRow('paramsContainer')">+ 添加参数</button>
+            </div>
+        </div>
+
+        <!-- Request Body -->
+        <div class="tab-section open" id="bodySection">
+            <div class="tab-section-header" onclick="toggleSection('bodySection')">
+                Body
+            </div>
+            <div class="tab-section-body">
+                <textarea class="body-editor" id="bodyEditor" placeholder='点击左侧接口自动填充请求体
+或直接在下方输入 JSON 数据'></textarea>
+                <div style="display:flex; gap:6px; margin-top:6px;">
+                    <button class="kv-add" onclick="formatJson()">格式化</button>
+                    <button class="kv-add" onclick="document.getElementById('bodyEditor').value=''">清空</button>
+                </div>
+            </div>
+        </div>
+        <!-- File Upload Section -->
+        <div class="file-upload-section" id="fileUploadSection">
+            <div class="tab-section-header" style="padding: 8px 14px;background: var(--bg-surface);font-size: 11px;font-weight: 500;color: var(--text-muted);">
+                文件上传
+            </div>
+            <div class="file-upload-area">
+                <div class="file-input-wrapper">
+                    <label class="file-input-label" for="fileInput">选择文件</label>
+                    <input type="file" id="fileInput" class="file-input-hidden" onchange="onFileSelected(this)" />
+                    <div class="file-name-display" id="fileNameDisplay">未选择文件 — 支持 Swagger/OpenAPI JSON</div>
+                </div>
+                <div class="file-upload-params" id="fileUploadParams"></div>
+                <div class="file-upload-hint" id="fileUploadHint"></div>
+            </div>
+        </div>
+        <!-- Response Area -->
+        <div class="response-area" id="responseArea">
+            <div class="response-header">
+                <span class="response-status" id="responseStatus" style="display:none"></span>
+                <span class="response-time" id="responseTime"></span>
+                <span class="response-size" id="responseSize"></span>
+                <div class="response-tabs">
+                    <span class="response-tab active" onclick="switchResponseTab('body')">Body</span>
+                    <span class="response-tab" onclick="switchResponseTab('headers')">Headers</span>
+                </div>
+            </div>
+            <div class="response-body placeholder" id="responseBody">
+                点击左侧接口快速填充请求，或直接输入URL<br>
+                按 Ctrl+Enter 快速发送
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+// ==================== THEME ====================
+const THEME_KEY = 'api-workbench-theme';
+
+function getSavedTheme() {
+    return localStorage.getItem(THEME_KEY) || 'light';
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('themeBtn');
+    btn.textContent = theme === 'dark' ? '☾' : '☀';
+    localStorage.setItem(THEME_KEY, theme);
+}
+
+function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+applyTheme(getSavedTheme());
+
+// ==================== DATA: All API Endpoints ====================
+const endpoints = [
+    // ── AI用例生成 ──
+    { method: 'POST', path: '/api/ai/generate',              desc: 'AI生成测试用例（需先有接口文档）', group: 'AI用例生成' },
+    { method: 'POST', path: '/api/ai/generate-with-rag',     desc: 'RAG增强生成用例（AI自动决定最优数量）', group: 'AI用例生成' },
+    { method: 'POST', path: '/api/ai/determine-count',       desc: 'AI分析接口复杂度并决定最优用例数',     group: 'AI用例生成' },
+    { method: 'POST', path: '/api/ai/evaluate/{batchNo}',    desc: 'AI评估测试执行结果（假阳性/假阴性检测）', group: 'AI用例生成' },
+    { method: 'POST', path: '/api/ai/import-and-generate',   desc: '上传接口文件 + AI自动生成用例',       group: 'AI用例生成', isFile: true, fileParams: [
+        { name: 'modelCode', type: 'select', options: ['doubao'], defaultValue: 'doubao', label: 'AI模型' },
+        { name: 'count',      type: 'number', defaultValue: '0',  label: '用例数量(0=AI自动)' },
+        { name: 'overwrite',  type: 'select', options: ['false','true'], defaultValue: 'false', label: '覆盖已有' }
+    ]},
+
+    // ── 接口文档管理 ──
+    { method: 'GET',  path: '/api/api-doc/page',             desc: '分页查询接口文档',                     group: '接口文档管理' },
+    { method: 'GET',  path: '/api/api-doc/{id}',             desc: '查询单个接口文档详情',                 group: '接口文档管理' },
+    { method: 'GET',  path: '/api/api-doc/modules',          desc: '获取所有模块列表',                     group: '接口文档管理' },
+    { method: 'POST', path: '/api/api-doc',                  desc: '手动新增接口文档',                     group: '接口文档管理' },
+    { method: 'PUT',  path: '/api/api-doc',                  desc: '更新接口文档',                          group: '接口文档管理' },
+    { method: 'DELETE',path:'/api/api-doc/{id}',             desc: '删除接口文档（逻辑删除）',             group: '接口文档管理' },
+    { method: 'POST', path: '/api/api-doc/import',           desc: '上传Swagger/OpenAPI文件导入接口',      group: '接口文档管理', isFile: true },
+
+    // ── 测试用例管理 ──
+    { method: 'POST', path: '/api/test-case/page',           desc: '分页查询用例（支持多条件筛选）',      group: '用例管理' },
+    { method: 'GET',  path: '/api/test-case/{id}',           desc: '查询单个用例详情',                     group: '用例管理' },
+    { method: 'POST', path: '/api/test-case',                desc: '手动新增测试用例',                     group: '用例管理' },
+    { method: 'PUT',  path: '/api/test-case',                desc: '更新测试用例',                          group: '用例管理' },
+    { method: 'DELETE',path:'/api/test-case/{id}',           desc: '删除测试用例（逻辑删除）',             group: '用例管理' },
+    { method: 'POST', path: '/api/test-case/import',         desc: 'Excel批量导入用例',                    group: '用例管理', isFile: true },
+    { method: 'POST', path: '/api/test-case/export',         desc: 'Excel导出用例（POST筛选条件）',        group: '用例管理' },
+    { method: 'GET',  path: '/api/test-case/template',       desc: '下载Excel导入模板',                    group: '用例管理' },
+
+    // ── 测试执行 ──
+    { method: 'POST', path: '/api/execute/run',              desc: '执行测试（单条/批量/套件）',          group: '测试执行' },
+    { method: 'GET',  path: '/api/execute/result/{batchNo}', desc: '根据批次号查询执行结果',               group: '测试执行' },
+
+    // ── Mock服务 ──
+    { method: 'GET',  path: '/api/mock/rules',               desc: '查看所有Mock规则',                     group: 'Mock服务' },
+    { method: 'POST', path: '/api/mock/rule',                desc: '新增Mock规则',                          group: 'Mock服务' },
+    { method: 'PUT',  path: '/api/mock/rule',                desc: '修改Mock规则',                          group: 'Mock服务' },
+    { method: 'DELETE',path:'/api/mock/rule/{id}',           desc: '删除Mock规则',                          group: 'Mock服务' },
+    { method: 'DELETE',path:'/api/mock/rules/reset',         desc: '重置所有Mock规则',                     group: 'Mock服务' },
+
+    // ── 报告管理 ──
+    { method: 'GET',  path: '/api/report/records',           desc: '执行记录列表',                          group: '报告管理' },
+    { method: 'GET',  path: '/api/report/stats',             desc: '执行统计概览（用例数/通过率等）',     group: '报告管理' },
+    { method: 'GET',  path: '/api/report/record/{batchNo}',  desc: '批次报告详情（摘要）',                 group: '报告管理' },
+    { method: 'GET',  path: '/api/report/record/{batchNo}/full',desc:'批次完整结果（含每条用例详情）',    group: '报告管理' },
+    { method: 'GET',  path: '/api/report/allure-path/{batchNo}',desc:'获取Allure报告路径',                group: '报告管理' },
+    { method: 'GET',  path: '/api/report/extent-path/{batchNo}',desc:'获取ExtentReports报告路径',         group: '报告管理' },
+
+    // ── AI模型配置 ──
+    { method: 'GET',  path: '/api/ai-model',                 desc: '获取所有AI模型配置（API Key脱敏）',   group: 'AI模型配置' },
+    { method: 'GET',  path: '/api/ai-model/{id}',            desc: '查询AI模型配置详情',                   group: 'AI模型配置' },
+    { method: 'POST', path: '/api/ai-model',                 desc: '新增AI模型配置（豆包/DeepSeek等）',   group: 'AI模型配置' },
+    { method: 'PUT',  path: '/api/ai-model',                 desc: '更新AI模型配置',                        group: 'AI模型配置' },
+    { method: 'PUT',  path: '/api/ai-model/{id}/toggle',     desc: '启用/禁用模型',                         group: 'AI模型配置' },
+    { method: 'DELETE',path:'/api/ai-model/{id}',            desc: '删除AI模型配置（逻辑删除）',           group: 'AI模型配置' },
+
+    // ── 测试套件管理 ──
+    { method: 'GET',  path: '/api/test-suite',               desc: '获取所有测试套件',                     group: '测试套件管理' },
+    { method: 'GET',  path: '/api/test-suite/page',          desc: '分页查询测试套件',                     group: '测试套件管理' },
+    { method: 'GET',  path: '/api/test-suite/{id}',          desc: '查询套件详情',                          group: '测试套件管理' },
+    { method: 'POST', path: '/api/test-suite',               desc: '新增测试套件',                          group: '测试套件管理' },
+    { method: 'PUT',  path: '/api/test-suite',               desc: '更新测试套件',                          group: '测试套件管理' },
+    { method: 'PUT',  path: '/api/test-suite/{id}/toggle',   desc: '启用/禁用套件',                         group: '测试套件管理' },
+    { method: 'DELETE',path:'/api/test-suite/{id}',          desc: '删除测试套件（逻辑删除）',             group: '测试套件管理' },
+
+    // ── 环境管理 ──
+    { method: 'GET',  path: '/api/env',                      desc: '获取所有环境配置',                     group: '环境管理' },
+    { method: 'GET',  path: '/api/env/{envCode}',            desc: '根据环境标识获取配置',                 group: '环境管理' },
+    { method: 'POST', path: '/api/env',                      desc: '新增环境配置',                          group: '环境管理' },
+    { method: 'PUT',  path: '/api/env',                      desc: '更新环境配置',                          group: '环境管理' },
+    { method: 'DELETE',path:'/api/env/{id}',                 desc: '删除环境配置',                          group: '环境管理' },
+
+    // ── 全局变量 ──
+    { method: 'GET',  path: '/api/global-var/{envCode}',     desc: '根据环境获取所有全局变量',            group: '全局变量' },
+    { method: 'POST', path: '/api/global-var',               desc: '新增全局变量（用例中${varName}引用）', group: '全局变量' },
+    { method: 'PUT',  path: '/api/global-var',               desc: '更新全局变量',                          group: '全局变量' },
+    { method: 'DELETE',path:'/api/global-var/{id}',          desc: '删除全局变量',                          group: '全局变量' },
+
+    // ── 系统 ──
+    { method: 'GET',  path: '/v3/api-docs',                  desc: 'OpenAPI 3.0 文档 JSON',               group: '系统' },
+    { method: 'GET',  path: '/swagger-ui/index.html',        desc: 'Swagger UI 可视化接口文档',           group: '系统' },
+    { method: 'GET',  path: '/api-doc',                      desc: '本工作台',                              group: '系统' },
+];
+
+// ==================== RENDER SIDEBAR ====================
+const grouped = {};
+endpoints.forEach(ep => {
+    if (!grouped[ep.group]) grouped[ep.group] = [];
+    grouped[ep.group].push(ep);
+});
+
+const listEl = document.getElementById('endpointList');
+const groupOrder = ['AI用例生成','接口文档管理','用例管理','测试执行','Mock服务','报告管理','AI模型配置','测试套件管理','环境管理','全局变量','系统'];
+
+groupOrder.forEach(group => {
+    if (!grouped[group]) return;
+    const section = document.createElement('div');
+    section.className = 'sidebar-section';
+    section.textContent = group;
+    section.title = group + ' — 共 ' + grouped[group].length + ' 个接口';
+    listEl.appendChild(section);
+
+    grouped[group].forEach(ep => {
+        const item = document.createElement('div');
+        item.className = 'endpoint-item';
+        item.innerHTML = `<span class="method-badge method-${ep.method}">${ep.method}</span><span class="path" title="${ep.desc}">${ep.path}</span>`;
+        item.onclick = () => selectEndpoint(ep, item);
+        listEl.appendChild(item);
+    });
+});
+
+// ==================== SELECT ENDPOINT ====================
+let currentEndpoint = null;
+function selectEndpoint(ep, el) {
+    document.querySelectorAll('.endpoint-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    currentEndpoint = ep;
+
+    // Hide guide panel when selecting an endpoint
+    document.getElementById('guidePanel').classList.remove('show');
+
+    document.getElementById('methodSelect').value = ep.method;
+    const baseUrl = window.location.origin;
+    document.getElementById('urlInput').value = baseUrl + ep.path
+        .replace('{id}','1')
+        .replace('{envCode}','dev')
+        .replace('{batchNo}','demo-batch');
+
+    const bodyEditor = document.getElementById('bodyEditor');
+    const bodySection = document.getElementById('bodySection');
+    const fileUploadSection = document.getElementById('fileUploadSection');
+    const fileUploadParams = document.getElementById('fileUploadParams');
+    const fileUploadHint = document.getElementById('fileUploadHint');
+    const fileInput = document.getElementById('fileInput');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+    // Reset file input
+    fileInput.value = '';
+    fileNameDisplay.textContent = '未选择文件 — 支持 Swagger/OpenAPI JSON';
+
+    // Check if this is a file upload endpoint
+    if (ep.isFile) {
+        // Show file upload section, hide body section
+        fileUploadSection.classList.add('show');
+        bodySection.classList.remove('open');
+        bodyEditor.value = '';
+
+        // Build file upload params
+        if (ep.fileParams && ep.fileParams.length > 0) {
+            let paramsHtml = '';
+            ep.fileParams.forEach(p => {
+                if (p.type === 'select') {
+                    paramsHtml += `<label>${p.label}: <select id="fu_${p.name}">`;
+                    p.options.forEach(o => {
+                        paramsHtml += `<option value="${o}" ${o === p.defaultValue ? 'selected' : ''}>${o}</option>`;
+                    });
+                    paramsHtml += `</select></label>`;
+                } else {
+                    paramsHtml += `<label>${p.label}: <input type="${p.type}" id="fu_${p.name}" value="${p.defaultValue}" /></label>`;
+                }
+            });
+            fileUploadParams.innerHTML = paramsHtml;
+            fileUploadParams.style.display = 'flex';
+            fileUploadHint.innerHTML = '支持 Swagger 2.0 和 OpenAPI 3.x 的 JSON 文件。上传后自动解析接口并调用AI生成用例。';
+        } else {
+            fileUploadParams.innerHTML = '';
+            fileUploadParams.style.display = 'none';
+            if (ep.path.includes('api-doc/import')) {
+                fileUploadHint.innerHTML = '上传 Swagger/OpenAPI JSON 文件，自动解析所有接口并入库。';
+            } else if (ep.path.includes('test-case/import')) {
+                fileUploadHint.innerHTML = '上传 Excel 文件 (.xlsx)，批量导入测试用例。可先 <a href="#" onclick="event.preventDefault();window.open(\'/api/test-case/template\')" style="color:var(--accent);">下载模板</a>。';
+            }
+        }
+    } else {
+        // Normal endpoint: hide file section
+        fileUploadSection.classList.remove('show');
+
+        // 根据方法自动设置body
+        if (ep.method === 'POST' || ep.method === 'PUT') {
+            bodySection.classList.add('open');
+            const header = bodySection.querySelector('.tab-section-header');
+            header.textContent = 'Body';
+
+            // ── AI用例生成 ──
+            if (ep.path === '/api/ai/generate') {
+                bodyEditor.value = JSON.stringify({ apiDocId: 1, modelCode: 'doubao', count: 5, overwrite: false }, null, 2);
+                bodyEditor.placeholder = 'apiDocId:接口文档ID(必填) | modelCode:AI模型(默认doubao) | count:生成数量(默认5) | overwrite:是否覆盖(默认false)';
+            } else if (ep.path === '/api/ai/generate-with-rag') {
+                bodyEditor.value = JSON.stringify({ apiDocId: 1, modelCode: 'doubao', count: 0, overwrite: false }, null, 2);
+                bodyEditor.placeholder = 'apiDocId:接口文档ID(必填) | modelCode:AI模型 | count:用例数量(0=AI自动决定最优数量) | overwrite:是否覆盖';
+            } else if (ep.path === '/api/ai/determine-count') {
+                bodyEditor.value = JSON.stringify({ apiDocId: 1, modelCode: 'doubao' }, null, 2);
+                bodyEditor.placeholder = 'apiDocId:接口文档ID(必填) | modelCode:AI模型(默认doubao)';
+            // ── 接口文档管理 ──
+            } else if (ep.path === '/api/api-doc/page') {
+                bodyEditor.value = JSON.stringify({ pageNum: 1, pageSize: 10, moduleName: '', keyword: '' }, null, 2);
+                bodyEditor.placeholder = 'pageNum:页码 | pageSize:每页条数 | moduleName:模块名筛选 | keyword:关键字搜索';
+            } else if (ep.path === '/api/api-doc') {
+                bodyEditor.value = JSON.stringify({ apiName: '用户登录', apiPath: '/api/login', requestMethod: 'POST', moduleName: '用户模块', description: '用户登录接口', requestHeaders: '{"Content-Type":"application/json"}', requestBody: '{"username":"admin","password":"123456"}', responseBody: '{"code":200,"message":"成功"}' }, null, 2);
+                bodyEditor.placeholder = 'id:文档ID(更新时必填) | apiName:接口名称(必填) | apiPath:接口路径 | requestMethod:GET/POST/PUT/DELETE | moduleName:所属模块 | description:接口描述 | requestHeaders:请求头(JSON) | requestBody:请求体(JSON) | responseBody:响应体(JSON)';
+            // ── 用例管理 ──
+            } else if (ep.path === '/api/test-case/page') {
+                bodyEditor.value = JSON.stringify({ pageNum: 1, pageSize: 10, caseType: '', priority: '', moduleName: '', keyword: '' }, null, 2);
+                bodyEditor.placeholder = 'pageNum:页码 | pageSize:每页条数 | caseType:positive/negative/boundary/exception/auth | priority:P0/P1/P2/P3 | moduleName:模块筛选 | keyword:关键字搜索';
+            } else if (ep.path === '/api/test-case') {
+                bodyEditor.value = JSON.stringify({ caseName: '登录-正向用例', caseType: 'positive', priority: 'P1', moduleName: '用户模块', requestMethod: 'POST', requestUrl: 'http://localhost:8080/api/login', requestHeaders: '{"Content-Type":"application/json"}', requestBody: '{"username":"admin","password":"123456"}', assertRules: '[{"type":"status","expected":200},{"type":"jsonPath","path":"$.code","expected":"200"}]', enableFlag: 1 }, null, 2);
+                bodyEditor.placeholder = 'id:用例ID(更新时必填) | caseName:用例名称(必填) | caseType:positive/negative/exception/auth | priority:P0/P1/P2/P3 | moduleName:所属模块 | requestMethod:GET/POST | requestUrl:请求路径 | requestHeaders:请求头(JSON) | requestBody:请求体(JSON) | assertRules:断言规则(JSON数组) | enableFlag:1启用/0禁用';
+            } else if (ep.path.includes('/test-case/export')) {
+                bodyEditor.value = JSON.stringify({ moduleName: '', caseType: '', priority: '' }, null, 2);
+                bodyEditor.placeholder = 'moduleName:模块筛选 | caseType:用例类型筛选 | priority:优先级筛选 | suiteId:套件ID筛选';
+            // ── 测试执行 ──
+            } else if (ep.path.includes('/execute/run')) {
+                bodyEditor.value = JSON.stringify({ envCode: 'dev', caseIds: [1,2,3], suiteId: null }, null, 2);
+                bodyEditor.placeholder = 'envCode:环境标识(dev/test/staging) | caseIds:用例ID列表(数组) | suiteId:套件ID(二选一) | retryCount:失败重试次数';
+            // ── Mock服务 ──
+            } else if (ep.path === '/api/mock/rule') {
+                bodyEditor.value = JSON.stringify({ urlPath: '/api/test', httpMethod: 'GET', responseStatus: 200, responseBody: '{"code":200,"message":"mock success"}', responseHeaders: '{"Content-Type":"application/json"}', delayMs: 0 }, null, 2);
+                bodyEditor.placeholder = 'id:规则ID(更新时必填) | urlPath:Mock路径(必填) | httpMethod:GET/POST(必填) | responseStatus:状态码(默认200) | responseBody:响应体(JSON) | responseHeaders:响应头(JSON) | delayMs:延迟毫秒';
+            // ── AI模型配置 ──
+            } else if (ep.path === '/api/ai-model') {
+                bodyEditor.value = JSON.stringify({ modelCode: 'doubao', modelName: '豆包大模型', apiUrl: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions', apiKey: 'ark-xxxxxx', modelParams: '{"temperature":0.7,"max_tokens":4096,"model_name":"ep-20260616153022-4qglx"}', enableFlag: 1 }, null, 2);
+                bodyEditor.placeholder = 'id:模型ID(更新时必填) | modelCode:doubao | modelName:模型名称 | apiUrl:API地址 | apiKey:密钥(ark-开头) | modelParams:模型参数JSON(temperature/max_tokens等) | enableFlag:1启用/0禁用';
+            // ── 测试套件管理 ──
+            } else if (ep.path === '/api/test-suite') {
+                bodyEditor.value = JSON.stringify({ suiteName: '冒烟测试套件', description: '核心接口冒烟测试', envCode: 'dev', enableFlag: 1 }, null, 2);
+                bodyEditor.placeholder = 'id:套件ID(更新时必填) | suiteName:套件名称(必填) | description:套件描述 | envCode:环境标识 | cronExpression:定时Cron表达式 | enableFlag:1启用/0禁用';
+            // ── 环境管理 ──
+            } else if (ep.path === '/api/env') {
+                bodyEditor.value = JSON.stringify({ envCode: 'dev', envName: '开发环境', baseUrl: 'http://localhost:8080', description: '本地开发环境', status: 1 }, null, 2);
+                bodyEditor.placeholder = 'id:环境ID(更新时必填) | envCode:环境标识(dev/test/staging) | envName:环境名称 | baseUrl:接口BaseURL | dbHost:数据库地址 | dbPort:数据库端口 | dbName:数据库名 | dbUsername:数据库用户名 | dbPassword:数据库密码 | description:环境描述 | status:1启用/0禁用';
+            // ── 全局变量 ──
+            } else if (ep.path === '/api/global-var') {
+                bodyEditor.value = JSON.stringify({ varName: 'base_url', varValue: 'http://localhost:8080', envCode: 'dev', varType: 'STRING', description: '基础URL' }, null, 2);
+                bodyEditor.placeholder = 'id:变量ID(更新时必填) | varName:变量名(用例中${varName}引用) | varValue:变量值 | envCode:环境标识 | varType:STRING/NUMBER/JSON | description:变量描述';
+            // ── 通用分页 ──
+            } else if (ep.path.includes('/page')) {
+                bodyEditor.value = JSON.stringify({ pageNum: 1, pageSize: 10 }, null, 2);
+                bodyEditor.placeholder = 'pageNum:页码(默认1) | pageSize:每页条数(默认10) | 可增加筛选字段';
+            } else {
+                bodyEditor.value = JSON.stringify({}, null, 2);
+                bodyEditor.placeholder = '请输入请求体 JSON 数据';
+            }
+        } else if (ep.method === 'DELETE') {
+            bodyEditor.value = '';
+            bodySection.classList.remove('open');
+            const header = bodySection.querySelector('.tab-section-header');
+            header.textContent = 'Body';
+            bodyEditor.placeholder = 'DELETE 请求无需 Body，资源ID通过URL路径参数传递';
+        } else {
+            bodyEditor.value = '';
+            bodyEditor.placeholder = 'GET 请求无需 Body，查询参数通过「Params」标签页设置';
+            if (ep.path.includes('/page')) {
+                bodySection.classList.add('open');
+                bodyEditor.value = JSON.stringify({ pageNum: 1, pageSize: 10 }, null, 2);
+                bodyEditor.placeholder = 'pageNum:页码(默认1) | pageSize:每页条数(默认10) — 也可通过URL查询参数传递';
+            }
+        }
+    }
+}
+
+// ==================== FILE SELECTED ====================
+function onFileSelected(input) {
+    const display = document.getElementById('fileNameDisplay');
+    if (input.files && input.files.length > 0) {
+        const file = input.files[0];
+        display.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+        display.style.color = 'var(--success)';
+    } else {
+        display.textContent = '未选择文件 — 支持 Swagger/OpenAPI JSON';
+        display.style.color = 'var(--text-muted)';
+    }
+}
+
+// ==================== GUIDE PANEL ====================
+function showGuidePanel() {
+    document.getElementById('guidePanel').classList.toggle('show');
+    // 取消所有接口选中
+    document.querySelectorAll('.endpoint-item').forEach(i => i.classList.remove('active'));
+    currentEndpoint = null;
+    const bodyEditor = document.getElementById('bodyEditor');
+    bodyEditor.placeholder = '点击左侧接口自动填充请求体\n或直接在下方输入 JSON 数据';
+}
+
+// ==================== KV ROWS ====================
+function addKvRow(containerId) {
+    const container = document.getElementById(containerId);
+    const row = document.createElement('div');
+    row.className = 'kv-row';
+    row.innerHTML = `<input class="kv-key" placeholder="Key" />
+                     <input class="kv-val" placeholder="Value" />
+                     <button class="kv-del" onclick="removeKvRow(this)">×</button>`;
+    container.appendChild(row);
+}
+
+function removeKvRow(btn) {
+    const row = btn.parentElement;
+    if (row.parentElement.children.length > 1 || row.parentElement.id === 'headersContainer') {
+        row.remove();
+    }
+}
+
+function getKvData(containerId) {
+    const rows = document.querySelectorAll(`#${containerId} .kv-row`);
+    const result = {};
+    rows.forEach(row => {
+        const key = row.querySelector('.kv-key').value.trim();
+        const val = row.querySelector('.kv-val').value.trim();
+        if (key) result[key] = val;
+    });
+    return result;
+}
+
+// ==================== TOGGLE SECTION ====================
+function toggleSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    section.classList.toggle('open');
+}
+
+// ==================== JSON FORMAT ====================
+function formatJson() {
+    const editor = document.getElementById('bodyEditor');
+    try {
+        const obj = JSON.parse(editor.value);
+        editor.value = JSON.stringify(obj, null, 2);
+    } catch (e) {
+        alert('JSON 格式错误: ' + e.message);
+    }
+}
+
+// ==================== RESPONSE TABS ====================
+let lastResponseHeaders = null;
+let lastResponseBody = null;
+function switchResponseTab(tab) {
+    document.querySelectorAll('.response-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    const bodyEl = document.getElementById('responseBody');
+    if (tab === 'headers' && lastResponseHeaders) {
+        bodyEl.textContent = lastResponseHeaders;
+        bodyEl.classList.add('error-text');
+        bodyEl.classList.remove('placeholder');
+    } else {
+        const content = lastResponseBody || '等待发送请求...';
+        bodyEl.textContent = content;
+        bodyEl.classList.remove('error-text');
+        if (!lastResponseBody) bodyEl.classList.add('placeholder');
+    }
+}
+
+// ==================== SEND REQUEST ====================
+async function sendRequest() {
+    const method = document.getElementById('methodSelect').value;
+    let url = document.getElementById('urlInput').value.trim();
+    const sendBtn = document.getElementById('sendBtn');
+    const responseBody = document.getElementById('responseBody');
+    const responseStatus = document.getElementById('responseStatus');
+    const responseTime = document.getElementById('responseTime');
+    const responseSize = document.getElementById('responseSize');
+
+    if (!url) { alert('请输入请求URL'); return; }
+
+    // Build query params
+    const params = getKvData('paramsContainer');
+    const paramStr = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&');
+    if (paramStr && !url.includes('?')) url += '?' + paramStr;
+    else if (paramStr) url += '&' + paramStr;
+
+    // Check if file upload mode
+    const fileInput = document.getElementById('fileInput');
+    const isFileMode = currentEndpoint && currentEndpoint.isFile;
+    const hasFile = isFileMode && fileInput.files && fileInput.files.length > 0;
+
+    if (isFileMode && !hasFile) {
+        alert('请先选择要上传的文件！');
+        return;
+    }
+
+    // Build headers
+    let headers = getKvData('headersContainer');
+
+    // Build body / FormData
+    let body = null;
+    let fetchHeaders = {};
+
+    if (hasFile) {
+        // Multipart file upload using FormData
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+
+        // Append extra params for file endpoints
+        if (currentEndpoint.fileParams) {
+            currentEndpoint.fileParams.forEach(p => {
+                const el = document.getElementById('fu_' + p.name);
+                if (el) formData.append(p.name, el.value);
+            });
+        }
+        body = formData;
+        // Let browser set Content-Type with boundary for multipart
+        fetchHeaders = {};
+        // Copy non-Content-Type headers
+        for (const [k, v] of Object.entries(headers)) {
+            if (k.toLowerCase() !== 'content-type') fetchHeaders[k] = v;
+        }
+    } else if (['POST', 'PUT', 'PATCH'].includes(method)) {
+        fetchHeaders = headers;
+        const bodyText = document.getElementById('bodyEditor').value.trim();
+        if (bodyText) {
+            body = bodyText;
+        }
+    } else {
+        fetchHeaders = headers;
+    }
+
+    // Show loading
+    sendBtn.disabled = true;
+    sendBtn.textContent = '请求中...';
+    responseBody.textContent = '请求中...';
+    responseBody.classList.remove('placeholder');
+    responseStatus.style.display = 'none';
+
+    const startTime = performance.now();
+
+    try {
+        const fetchOptions = {
+            method: method,
+            headers: fetchHeaders,
+        };
+        if (body) fetchOptions.body = body;
+
+        const res = await fetch(url, fetchOptions);
+        const elapsed = Math.round(performance.now() - startTime);
+        const resBody = await res.text();
+
+        // Status badge
+        responseStatus.style.display = 'inline-block';
+        responseStatus.textContent = res.status + ' ' + res.statusText;
+        responseStatus.className = 'response-status';
+        if (res.status >= 200 && res.status < 300) responseStatus.classList.add('success');
+        else if (res.status >= 400) responseStatus.classList.add('error');
+        else responseStatus.classList.add('redirect');
+
+        // Time & Size
+        responseTime.textContent = elapsed + ' ms';
+        responseSize.textContent = (new Blob([resBody]).size / 1024).toFixed(1) + ' KB';
+
+        // Format JSON response
+        try {
+            const json = JSON.parse(resBody);
+            lastResponseBody = JSON.stringify(json, null, 2);
+            responseBody.innerHTML = syntaxHighlight(lastResponseBody);
+            responseBody.classList.remove('error-text', 'placeholder');
+        } catch {
+            lastResponseBody = resBody;
+            responseBody.textContent = resBody;
+            responseBody.classList.remove('placeholder');
+            if (res.status >= 400) responseBody.classList.add('error-text');
+            else responseBody.classList.remove('error-text');
+        }
+
+        // Save response headers
+        let headersText = '';
+        res.headers.forEach((val, key) => { headersText += key + ': ' + val + '\n'; });
+        lastResponseHeaders = headersText;
+
+    } catch (err) {
+        responseStatus.style.display = 'inline-block';
+        responseStatus.textContent = 'ERROR';
+        responseStatus.className = 'response-status error';
+        responseTime.textContent = '';
+        responseSize.textContent = '';
+        responseBody.textContent = '请求失败: ' + err.message + '\n\n提示：请检查URL是否正确，以及目标服务是否在运行。';
+        responseBody.classList.add('error-text');
+        responseBody.classList.remove('placeholder');
+        lastResponseBody = responseBody.textContent;
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+    }
+}
+
+// ==================== JSON SYNTAX HIGHLIGHT ====================
+function syntaxHighlight(json) {
+    return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^"\\])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        let cls = 'json-number';
+        if (/^"/.test(match)) {
+            cls = /:$/.test(match) ? 'json-key' : 'json-string';
+        } else if (/true|false/.test(match)) {
+            cls = 'json-bool';
+        } else if (/null/.test(match)) {
+            cls = 'json-null';
+        }
+        return '<span class="' + cls + '">' + match + '</span>';
+    });
+}
+
+// ==================== KEYBOARD SHORTCUT ====================
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        sendRequest();
+    }
+});
+
+// ==================== INIT ====================
+setTimeout(() => {
+    // 初始显示操作指南，不自动选择接口
+    document.getElementById('guidePanel').classList.add('show');
+}, 100);
+
+console.log('API Workbench 已就绪');
+console.log('Ctrl+Enter 快速发送请求');
+console.log('左侧共', endpoints.length, '个平台接口可快速填充');
+console.log('也可以手动输入任意URL测试外部接口');
+console.log('点击顶部「操作指南」查看快速上手指南');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+2026-06-23 21:00:07.357 [background-preinit] INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-23 21:00:07.438 [main] INFO  [] c.t.platform.TestPlatformApplication - Starting TestPlatformApplication using Java 17 with PID 18048 (D:\JavaProject\Rest-Assured\target\classes started by Windows in D:\JavaProject\Rest-Assured)
+2026-06-23 21:00:07.440 [main] INFO  [] c.t.platform.TestPlatformApplication - The following 1 profile is active: "dev"
+2026-06-23 21:00:09.319 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-23 21:00:09.330 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-23 21:00:09.334 [main] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-23 21:00:09.334 [main] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-23 21:00:09.445 [main] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-23 21:00:09.446 [main] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1678 ms
+2026-06-23 21:00:10.923 [main] INFO  [] c.t.p.service.impl.MockServiceImpl - Loaded 0 mock rules from file
+2026-06-23 21:00:11.577 [main] ERROR [] c.t.p.service.impl.MockServiceImpl - WireMock failed to start on port 9999
+com.github.tomakehurst.wiremock.common.FatalStartupException: Jetty 11 is not present and no suitable HttpServerFactory extension was found. Please ensure that the classpath includes a WireMock extension that provides an HttpServerFactory implementation. See http://wiremock.org/docs/extending-wiremock/ for more information.
+	at com.github.tomakehurst.wiremock.WireMockServer.lambda$getHttpServerFactory$2(WireMockServer.java:95)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.github.tomakehurst.wiremock.WireMockServer.getHttpServerFactory(WireMockServer.java:93)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:78)
+	at com.github.tomakehurst.wiremock.WireMockServer.<init>(WireMockServer.java:148)
+	at com.test.platform.service.impl.MockServiceImpl.start(MockServiceImpl.java:55)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:508)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1419)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.test.platform.TestPlatformApplication.main(TestPlatformApplication.java:13)
+2026-06-23 21:00:11.940 [main] INFO  [] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-06-23 21:00:12.572 [main] INFO  [] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-23 21:00:12.593 [main] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-23 21:00:12.610 [main] INFO  [] c.t.platform.TestPlatformApplication - Started TestPlatformApplication in 5.867 seconds (process running for 6.509)
+2026-06-23 21:00:43.728 [http-nio-8080-exec-2] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-23 21:00:43.728 [http-nio-8080-exec-2] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-23 21:00:43.729 [http-nio-8080-exec-2] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-23 21:00:44.233 [http-nio-8080-exec-1] ERROR [] c.t.p.common.GlobalExceptionHandler - 系统异常: 
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2026-06-23 21:06:00.984 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.FileParseServiceImpl - 文件解析开始: fileName=jsonplaceholder.json, extension=json, size=3951bytes
+2026-06-23 21:06:00.988 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.FileParseServiceImpl - JSON文件识别为 OpenAPI/Swagger 格式
+2026-06-23 21:06:01.005 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - 解析到6个接口定义 (来源: jsonplaceholder.json)
+2026-06-23 21:06:01.063 [http-nio-8080-exec-6] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-23 21:06:01.312 [http-nio-8080-exec-6] INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3c8d5e5f
+2026-06-23 21:06:01.314 [http-nio-8080-exec-6] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-23 21:06:19.305 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:06:19.309 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有帖子列表]] 解析到1个用例对象
+2026-06-23 21:06:19.310 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有帖子列表]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:19.311 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有帖子列表]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.813 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:06:51.816 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 解析到7个用例对象
+2026-06-23 21:06:51.816 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.817 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.818 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.818 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.819 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.820 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.820 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.821 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.821 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.821 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.822 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#6 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.823 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#6 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:06:51.823 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#7 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:06:51.823 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[创建新帖子]] 用例#7 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:27.275 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:07:27.276 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 解析到5个用例对象
+2026-06-23 21:07:27.276 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:07:27.276 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:27.276 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:27.277 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:07:27.278 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[根据ID获取单条帖子]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:07:35.024 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:07:35.025 [http-nio-8080-exec-6] WARN  [] c.t.platform.controller.AiController - [import-[更新帖子]] AI解析结果为空
+2026-06-23 21:07:35.026 [http-nio-8080-exec-6] WARN  [] c.t.platform.controller.AiController - 接口[更新帖子] AI未返回有效用例，已跳过
+2026-06-23 21:08:03.825 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:08:03.828 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 解析到5个用例对象
+2026-06-23 21:08:03.828 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:03.829 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:03.830 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#2 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:03.831 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#2 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:03.832 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#3 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:03.833 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#3 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:03.834 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#4 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:03.834 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#4 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:03.835 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#5 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:03.835 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[删除帖子]] 用例#5 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:21.420 [http-nio-8080-exec-6] INFO  [] c.t.p.s.impl.DoubaoAiServiceImpl - 豆包API响应状态: 200
+2026-06-23 21:08:21.422 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有用户列表]] 解析到1个用例对象
+2026-06-23 21:08:21.423 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有用户列表]] 用例#1 字段名列表: [caseName, caseType, priority, requestMethod, requestUrl, requestHeaders, requestBody, requestParams, assertRules]
+2026-06-23 21:08:21.423 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - [import-[获取所有用户列表]] 用例#1 关键字段检查: caseName=true, requestMethod=true, requestUrl=true
+2026-06-23 21:08:21.439 [http-nio-8080-exec-6] INFO  [] c.t.platform.controller.AiController - 批量AI生成完成: 导入6个接口, 生成19条用例, 入库19条
+2026-06-23 21:10:17.691 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - 开始为批次号[72f9cf999aff45cd8896018a3967b028]生成报告...
+2026-06-23 21:10:17.727 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - Allure结果文件已生成到: target/allure-results/72f9cf999aff45cd8896018a3967b028, 共3条用例结果
+2026-06-23 21:10:18.183 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - ExtentReports报告已生成: target/extent-reports/report-72f9cf999aff45cd8896018a3967b028.html
+2026-06-23 21:10:18.183 [http-nio-8080-exec-4] INFO  [] c.t.p.service.impl.ReportServiceImpl - 批次号[72f9cf999aff45cd8896018a3967b028]报告生成完成 - Allure结果:3个, ExtentReport:target/extent-reports/report-72f9cf999aff45cd8896018a3967b028.html
+2026-06-23 21:52:44.137 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-23 21:52:44.139 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
